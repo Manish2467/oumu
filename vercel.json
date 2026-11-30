@@ -1,0 +1,18 @@
+{
+  "github": {
+    "silent": true
+  },
+  "redirects": [
+    {
+      "source": "/mail",
+      "destination": "https://s1309.sgp1.mysecurecloudhost.com/webmail",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
