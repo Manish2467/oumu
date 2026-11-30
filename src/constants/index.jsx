@@ -41,12 +41,7 @@ import {
 import {
   beautyProducts,
   electronics,
-  ev_charger_1,
-  ev_charger_2,
-  ev_charger_3,
-  ev_charger_4,
   ev_charger_5,
-  ev_charger_6,
   ev_charger_7,
   ev_charger_8,
   ev_charger_9,
@@ -64,19 +59,11 @@ import {
   sports,
   surgical,
   tempo1,
-  tempo2,
   tempo3,
-  tempo4,
   tempo5,
-  containers2,
   bots,
-  ev_charging_stations_1,
-  shipyard1,
-  shipyard2,
-  solarPanel1,
   solarPanel2,
   windturbine1,
-  containers,
 } from "../assets";
 
 import {
@@ -314,30 +301,19 @@ export const categoriesProducts = {
   ],
 };
 
-export const productsImages = [
-  ev_charger_1,
-  ev_charger_2,
-  ev_charger_3,
-  ev_charger_4,
-  ev_charger_5,
-  ev_charger_6,
-  ev_charger_7,
-  ev_charger_8,
-  ev_charger_9,
-  ev_charging_stations_1,
-  tempo1,
-  tempo2,
-  tempo3,
-  tempo4,
-  tempo5,
-  containers,
-  containers2,
-  shipyard1,
-  shipyard2,
-  bots,
-  solarPanel1,
-  solarPanel2,
-  windturbine1,
+// Products page carousel: real product photos only (no port / logistics shots).
+// fit "cover" fills the frame (photos); "contain" keeps cut-out product shots whole on their own background.
+export const productShowcase = [
+  { src: ev_charger_8, name: "DC fast EV chargers", category: "Electrical & Electronics", fit: "cover" },
+  { src: ev_charger_9, name: "EV charging stations", category: "Electrical & Electronics", fit: "cover" },
+  { src: ev_charger_7, name: "EV charging cabinet", category: "Electrical & Electronics", fit: "contain", bg: "#ffffff" },
+  { src: ev_charger_5, name: "Dual-connector EV charger", category: "Electrical & Electronics", fit: "contain", bg: "#000000" },
+  { src: tempo1, name: "Passenger three-wheeler", category: "Vehicles", fit: "contain", bg: "#ffffff" },
+  { src: tempo3, name: "Electric three-wheeler", category: "Vehicles", fit: "contain", bg: "#ffffff" },
+  { src: tempo5, name: "Covered three-wheeler", category: "Vehicles", fit: "contain", bg: "#ffffff" },
+  { src: bots, name: "Service robots", category: "Electrical & Electronics", fit: "contain", bg: "#eef1f6" },
+  { src: solarPanel2, name: "Solar panels", category: "Electrical & Electronics", fit: "cover" },
+  { src: windturbine1, name: "Wind turbines", category: "Energy & Mineral Equipment", fit: "cover" },
 ];
 
 export const productDetails = [

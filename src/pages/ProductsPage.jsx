@@ -1,5 +1,5 @@
 import React from "react";
-import { productDetails, productsImages } from "../constants";
+import { productDetails, productShowcase } from "../constants";
 import { product } from "../assets";
 import { Footer, Product, ProductCarousel } from "../section";
 import PageHeader from "../components/PageHeader";
@@ -17,7 +17,7 @@ const ProductsPage = () => (
 
     <section className="section-y bg-cream">
       <div className="wrap grid gap-12 lg:grid-cols-2 lg:items-center">
-        <ProductCarousel images={productsImages} />
+        <ProductCarousel items={productShowcase} />
         <div>
           <Eyebrow>01 / Why our products</Eyebrow>
           <h2 className="reveal h-display mb-10">Why choose <em>our products?</em></h2>
