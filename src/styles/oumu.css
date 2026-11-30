@@ -309,3 +309,9 @@ a:hover .round-arrow,.round-arrow:hover{transform:rotate(45deg);background:white
   .hero-intro{font-size:min(2.3vh,18px)}
   .hero-actions{gap:2vh}
 }
+/* Services section: slightly smaller heading and service names than the original design. */
+.services-head .section-heading{font-size:clamp(44px,6vw,96px)}
+.services-head .section-heading span{display:block}
+.service-row h3{font-size:clamp(24px,2.6vw,42px)}
+.service-row{padding-top:28px;padding-bottom:28px}
+@media(max-width:540px){.services-head .section-heading{font-size:clamp(40px,11vw,64px)}.service-row h3{font-size:24px}.service-row{padding-top:22px;padding-bottom:22px}}
