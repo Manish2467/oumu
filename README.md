@@ -5,11 +5,28 @@ React 18 + Vite + Tailwind CSS + React Router + lucide-react icons. Frontend onl
 
 ## Run locally
 
+Install dependencies:
+
 ```bash
 npm install
-npm run dev      # http://localhost:5173
-npm run build    # production build in dist/
-npm run preview  # serve the production build
+```
+
+Start the dev server, then open http://localhost:5173:
+
+```bash
+npm run dev
+```
+
+Make a production build in `dist/`:
+
+```bash
+npm run build
+```
+
+Serve the production build locally:
+
+```bash
+npm run preview
 ```
 
 Deployed on Vercel (`vercel.json` rewrites all routes to `index.html` and redirects `/mail` to webmail).
