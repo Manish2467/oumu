@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { contact } from "../constants/site";
+import { PhoneLink } from "../components/Flag";
 
 const FIELDS = [
   { id: "brief-name", name: "name", label: "Full name *", required: true, autoComplete: "name", placeholder: "Your name" },
@@ -68,7 +69,7 @@ const Contact = ({ number = "08" }) => {
             <h3>Contact information</h3>
             <p className="detail-caption">Phone</p>
             {contact.phones.map((p) => (
-              <a key={p.tel} href={`tel:${p.tel}`}>{p.display}</a>
+              <PhoneLink key={p.tel} phone={p} className="phone-link" />
             ))}
             <p className="detail-caption">Email</p>
             <a href={`mailto:${contact.email}`}>{contact.email}</a>

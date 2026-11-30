@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { contact, navLinks, socialLinks } from "../constants/site";
+import { PhoneLink } from "../components/Flag";
 
 const Footer = () => (
   <footer className="footer">
@@ -24,7 +25,7 @@ const Footer = () => (
           <h3>Reach us</h3>
           <div className="footer-contact">
             {contact.phones.map((p) => (
-              <a key={p.tel} href={`tel:${p.tel}`}>{p.display}</a>
+              <PhoneLink key={p.tel} phone={p} />
             ))}
             <a href={`mailto:${contact.email}`}>{contact.email}</a>
             <span>{contact.location}</span>

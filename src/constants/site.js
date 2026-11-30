@@ -5,9 +5,9 @@
 export const contact = {
   email: "info@oumutradings.com",
   phones: [
-    { label: "China", flag: "🇨🇳", display: "(+86) 1500-1982-723", tel: "+8615001982723" },
-    { label: "Germany", flag: "🇩🇪", display: "+49-162 9650322", tel: "+491629650322" },
-    { label: "USA", flag: "🇺🇸", display: "+1 (512) 792-6110", tel: "+15127926110" },
+    { label: "China", flag: "cn", display: "(+86) 1500-1982-723", tel: "+8615001982723" },
+    { label: "Germany", flag: "de", display: "+49-162 9650322", tel: "+491629650322" },
+    { label: "USA", flag: "us", display: "+1 (512) 792-6110", tel: "+15127926110" },
   ],
   whatsapp: "8615001982723",
   location: "Yiwu, Jinhua City, Zhejiang Province",

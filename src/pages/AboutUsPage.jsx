@@ -1,6 +1,7 @@
 import React from "react";
 import { about, qr1, qr2 } from "../assets";
 import { contact } from "../constants/site";
+import { PhoneLink } from "../components/Flag";
 import { Footer, Principles, WhyChooseUs } from "../section";
 import PageHeader from "../components/PageHeader";
 import { ArrowButton, Eyebrow } from "../components/ui";
@@ -53,7 +54,7 @@ const AboutUs = () => (
             <div>
               <dt className="field-label">Tel</dt>
               {contact.phones.map((p) => (
-                <dd key={p.tel}><a href={`tel:${p.tel}`} className="hover:underline"><span aria-hidden="true">{p.flag}</span> {p.display}</a></dd>
+                <dd key={p.tel}><PhoneLink phone={p} className="hover:underline" /></dd>
               ))}
             </div>
             <div>

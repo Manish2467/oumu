@@ -291,3 +291,6 @@ a:hover .round-arrow,.round-arrow:hover{transform:rotate(45deg);background:white
 /* Volume calculator: three dimension fields in one row (stacked on phones). */
 .calc-grid.calc-grid-3{grid-template-columns:repeat(3,1fr)}
 @media(max-width:540px){.calc-grid.calc-grid-3{grid-template-columns:1fr}}
+/* Phone numbers with country flags */
+.contact-details a.phone-link{display:flex;align-items:center;gap:10px}
+.contact-details a.phone-link span{display:inline;margin:0;font-size:inherit}

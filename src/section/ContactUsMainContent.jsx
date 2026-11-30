@@ -2,6 +2,7 @@ import React from "react";
 import { qr1, qr2 } from "../assets";
 import { corePrinciples } from "../constants";
 import { contact } from "../constants/site";
+import { PhoneLink } from "../components/Flag";
 import { ArrowButton, Eyebrow } from "../components/ui";
 
 const yiwuPoints = [
@@ -52,7 +53,7 @@ const ContactUsMainContent = () => (
           <li>Yiwu International Trade Market, Zhejiang, China</li>
           {contact.phones.map((p, i) => (
             <li key={p.tel}>
-              <a href={`tel:${p.tel}`} className="hover:underline"><span aria-hidden="true">{p.flag}</span> {p.display}</a>
+              <PhoneLink phone={p} className="hover:underline" />
               {i === 0 && <span className="ml-2 rounded-full bg-lime px-2 py-0.5 text-[11px] font-semibold text-forest">24/7</span>}
             </li>
           ))}
