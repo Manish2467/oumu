@@ -41,10 +41,6 @@ import {
 import {
   beautyProducts,
   electronics,
-  ev_charger_5,
-  ev_charger_7,
-  ev_charger_8,
-  ev_charger_9,
   hardware,
   healthCare,
   heavyEquipment,
@@ -58,12 +54,6 @@ import {
   resource6,
   sports,
   surgical,
-  tempo1,
-  tempo3,
-  tempo5,
-  bots,
-  solarPanel2,
-  windturbine1,
 } from "../assets";
 
 import {
@@ -74,13 +64,6 @@ import {
   FaCheckCircle,
   FaSearch,
 } from "react-icons/fa";
-
-import {
-  CheckBadgeIcon,
-  CurrencyDollarIcon,
-  ShieldCheckIcon,
-  ChartBarIcon,
-} from "@heroicons/react/24/solid";
 
 export const categories = [
   { id: "industrial-plant", title: "Industrial Plant" },
@@ -300,48 +283,6 @@ export const categoriesProducts = {
     { id: 20, name: "Health Care Supplies" },
   ],
 };
-
-// Products page carousel: real product photos only (no port / logistics shots).
-// fit "cover" fills the frame (photos); "contain" keeps cut-out product shots whole on their own background.
-export const productShowcase = [
-  { src: ev_charger_8, name: "DC fast EV chargers", category: "Electrical & Electronics", fit: "cover" },
-  { src: ev_charger_9, name: "EV charging stations", category: "Electrical & Electronics", fit: "cover" },
-  { src: ev_charger_7, name: "EV charging cabinet", category: "Electrical & Electronics", fit: "contain", bg: "#ffffff" },
-  { src: ev_charger_5, name: "Dual-connector EV charger", category: "Electrical & Electronics", fit: "contain", bg: "#000000" },
-  { src: tempo1, name: "Passenger three-wheeler", category: "Vehicles", fit: "contain", bg: "#ffffff" },
-  { src: tempo3, name: "Electric three-wheeler", category: "Vehicles", fit: "contain", bg: "#ffffff" },
-  { src: tempo5, name: "Covered three-wheeler", category: "Vehicles", fit: "contain", bg: "#ffffff" },
-  { src: bots, name: "Service robots", category: "Electrical & Electronics", fit: "contain", bg: "#eef1f6" },
-  { src: solarPanel2, name: "Solar panels", category: "Electrical & Electronics", fit: "cover" },
-  { src: windturbine1, name: "Wind turbines", category: "Energy & Mineral Equipment", fit: "cover" },
-];
-
-export const productDetails = [
-  {
-    icon: CheckBadgeIcon,
-    title: "Premium Quality Assurance",
-    description:
-      "Rigorous quality control processes ensuring international standards compliance",
-  },
-  {
-    icon: CurrencyDollarIcon,
-    title: "Cost Efficiency",
-    description:
-      "Direct factory pricing with no middleman markup, maximizing your profit margins",
-  },
-  {
-    icon: ShieldCheckIcon,
-    title: "Certified Materials",
-    description:
-      "All products meet international safety and environmental certifications",
-  },
-  {
-    icon: ChartBarIcon,
-    title: "Market-Adaptive Pricing",
-    description:
-      "Competitive pricing models tailored to different market requirements",
-  },
-];
 
 export const corePrinciples = [
   {
