@@ -52,14 +52,16 @@ const Principles = ({ number = "03" }) => {
                 {p.icon}
               </span>
             </div>
-            <div>
+            <div className="flex flex-1 flex-col items-center justify-center text-center">
               <h3 className="mb-5 font-display text-[clamp(44px,5.5vw,96px)] font-extrabold leading-[0.95] tracking-[-0.06em]">
                 {toTitle(p.title)}
               </h3>
-              <p className="max-w-2xl text-[clamp(19px,1.9vw,30px)] font-medium leading-[1.35] tracking-[-0.01em]">
+              <p className="mx-auto max-w-2xl text-[clamp(19px,1.9vw,30px)] font-medium leading-[1.35] tracking-[-0.01em]">
                 {p.description}
               </p>
             </div>
+            {/* Mirrors the label/icon row height so the text sits in the true centre of the card. */}
+            <div aria-hidden="true" className="h-16 sm:h-20" />
           </div>
         </div>
       </div>
