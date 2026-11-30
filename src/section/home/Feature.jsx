@@ -23,7 +23,7 @@ const Feature = () => (
           <p>We simplify sourcing and trade logistics, helping you find opportunities in new markets.</p>
         </div>
         <div>
-          <Link to="/contact" className="pill-link">
+          <Link to="/#contact" className="pill-link">
             Discuss your requirements{" "}
             <span className="round-arrow">
               <ArrowUpRight />

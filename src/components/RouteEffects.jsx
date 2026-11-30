@@ -7,7 +7,7 @@ import { useLocation } from "react-router-dom";
  *  - reveal `.reveal` elements as they scroll into view
  */
 const RouteEffects = () => {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
 
   useEffect(() => {
     if (hash) {
@@ -18,7 +18,8 @@ const RouteEffects = () => {
       }
     }
     window.scrollTo({ top: 0, behavior: "instant" });
-  }, [pathname, hash]);
+    // `key` changes on every navigation, so repeat clicks to the same #hash still scroll.
+  }, [pathname, hash, key]);
 
   useEffect(() => {
     if (!("IntersectionObserver" in window)) {

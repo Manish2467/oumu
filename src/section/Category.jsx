@@ -17,7 +17,7 @@ const CategorySection = () => (
               </div>
               <p className="kicker mb-2">Sector {String(i + 1).padStart(2, "0")} · {items.length} product lines</p>
               <h2 className="mb-5 text-3xl font-display font-extrabold tracking-[-0.05em]">{category.title}</h2>
-              <Link to={`/contact?product=${encodeURIComponent(category.title)}`} className="btn btn-dark px-5" aria-label={`Request a quote for ${category.title}`}>
+              <Link to={`/?product=${encodeURIComponent(category.title)}#contact`} className="btn btn-dark px-5" aria-label={`Request a quote for ${category.title}`}>
                 Request a quote
                 <span className="btn-arrow" aria-hidden="true">→</span>
               </Link>

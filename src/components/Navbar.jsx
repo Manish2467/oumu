@@ -23,7 +23,7 @@ const Navbar = () => {
             </NavLink>
           ))}
         </nav>
-        <Link className="header-cta" to="/contact">
+        <Link className="header-cta" to="/#contact">
           Start a conversation ↗
         </Link>
         <button

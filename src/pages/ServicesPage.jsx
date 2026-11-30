@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { services } from "../constants";
 import { service } from "../assets";
-import { CarouselSlider, Contact, Footer } from "../section";
+import { CarouselSlider, Footer } from "../section";
 import PageHeader from "../components/PageHeader";
 import { Eyebrow } from "../components/ui";
 
@@ -33,7 +33,7 @@ const ServicesPage = () => (
           {services.map((s, i) => (
             <Link
               key={s.id}
-              to={`/contact?service=${encodeURIComponent(s.title)}`}
+              to={`/?service=${encodeURIComponent(s.title)}#contact`}
               className="panel reveal group flex min-h-[260px] flex-col justify-between p-6 transition duration-500 ease-out hover:-translate-y-1.5 hover:bg-forest hover:text-white"
             >
               <div className="flex items-start justify-between">
@@ -53,7 +53,6 @@ const ServicesPage = () => (
       </div>
     </section>
 
-    <Contact number="02" />
     <Footer />
   </main>
 );

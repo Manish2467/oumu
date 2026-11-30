@@ -2,7 +2,7 @@ import React from "react";
 import { qr1, qr2 } from "../assets";
 import { corePrinciples } from "../constants";
 import { contact } from "../constants/site";
-import { Eyebrow } from "../components/ui";
+import { ArrowButton, Eyebrow } from "../components/ui";
 
 const yiwuPoints = [
   "One-stop shopping across 1,901 categories at factory prices",
@@ -16,7 +16,7 @@ const ContactUsMainContent = () => (
   <section className="section-y bg-cream">
     <div className="wrap grid gap-12 lg:grid-cols-[1.2fr_1fr]">
       <div>
-        <Eyebrow>03 / Why Yiwu &amp; OUMU</Eyebrow>
+        <Eyebrow>01 / Why Yiwu &amp; OUMU</Eyebrow>
         <h2 className="reveal h-display mb-8">
           The world's largest <em>wholesale market.</em>
         </h2>
@@ -43,6 +43,7 @@ const ContactUsMainContent = () => (
           We focus on process excellence rather than pushing orders, believing that perfect solutions naturally lead to
           successful transactions.
         </p>
+        <ArrowButton to="/#contact" variant="dark" className="mt-8">Send us an enquiry</ArrowButton>
       </div>
 
       <aside className="panel reveal self-start p-6 sm:p-8">

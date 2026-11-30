@@ -30,7 +30,7 @@ const Hero = () => (
         simpler.
       </p>
       <div className="hero-actions">
-        <Link to="/contact" className="pill-link">
+        <Link to="/#contact" className="pill-link">
           Talk to OUMU{" "}
           <span className="round-arrow">
             <ArrowUpRight />

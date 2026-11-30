@@ -1,7 +1,7 @@
 import React from "react";
 import { about, qr1, qr2 } from "../assets";
 import { contact } from "../constants/site";
-import { Contact, Footer, Principles, WhyChooseUs } from "../section";
+import { Footer, Principles, WhyChooseUs } from "../section";
 import PageHeader from "../components/PageHeader";
 import { ArrowButton, Eyebrow } from "../components/ui";
 
@@ -39,7 +39,7 @@ const AboutUs = () => (
               wholesale stores, it offers a one-stop shopping experience with factory prices and fast delivery.
             </p>
           </div>
-          <ArrowButton to="/contact" variant="dark" className="mt-8">Reach out to us</ArrowButton>
+          <ArrowButton to="/#contact" variant="dark" className="mt-8">Reach out to us</ArrowButton>
         </div>
 
         <aside className="panel reveal self-start p-6 sm:p-8">
@@ -75,7 +75,6 @@ const AboutUs = () => (
 
     <WhyChooseUs />
     <Principles />
-    <Contact number="04" />
     <Footer />
   </main>
 );

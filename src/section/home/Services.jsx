@@ -26,7 +26,7 @@ const Services = () => (
       </div>
       <div className="service-list">
         {services.map((s, i) => (
-          <Link key={s.title} to={`/contact?service=${encodeURIComponent(s.title)}`} className="service-row" aria-label={`Enquire about ${s.title}`}>
+          <Link key={s.title} to={`/?service=${encodeURIComponent(s.title)}#contact`} className="service-row" aria-label={`Enquire about ${s.title}`}>
             <span className="service-number">{String(i + 1).padStart(2, "0")}</span>
             <h3>{s.title}</h3>
             <p>{s.text}</p>
