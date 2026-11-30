@@ -1,5 +1,4 @@
 import React from "react";
-import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 
 const services = [
@@ -26,12 +25,12 @@ const Services = () => (
       </div>
       <div className="service-list">
         {services.map((s, i) => (
-          <Link key={s.title} to={`/?service=${encodeURIComponent(s.title)}#contact`} className="service-row" aria-label={`Enquire about ${s.title}`}>
+          <article key={s.title} className="service-row">
             <span className="service-number">{String(i + 1).padStart(2, "0")}</span>
             <h3>{s.title}</h3>
             <p>{s.text}</p>
             <ArrowUpRight aria-hidden="true" />
-          </Link>
+          </article>
         ))}
       </div>
     </div>

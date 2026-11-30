@@ -284,8 +284,6 @@ a:hover .round-arrow,.round-arrow:hover{transform:rotate(45deg);background:white
 /* Mobile menu: the original swaps icons with Lucide; same here via React. Keep link styling for router links. */
 .header-nav a[aria-current="page"]{color:var(--lime)}
 .mobile-nav a[aria-current="page"]{color:var(--lime)}
-/* Service rows are links to the enquiry form in the React version. */
-a.service-row{color:inherit}
 /* Tailwind's preflight resets browser defaults that the original design relied on — restore them here. */
 .tool-panel p,.gallery-heading p,.tools-heading p,.contact-head p{margin-top:1em;margin-bottom:1em}
 .footer h3{font-weight:700}
