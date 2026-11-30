@@ -50,25 +50,23 @@ const CALC_FIELDS = [
   ["length", "Length (cm)", "Length"],
   ["width", "Width (cm)", "Width"],
   ["height", "Height (cm)", "Height"],
-  ["weight", "Actual weight (kg) · optional", "Weight"],
 ];
 
 const Calculator = () => {
-  const [v, setV] = useState({ length: "", width: "", height: "", weight: "" });
+  const [v, setV] = useState({ length: "", width: "", height: "" });
   const n = (k) => Number(v[k]);
   const ready = n("length") > 0 && n("width") > 0 && n("height") > 0;
+  const volume = (n("length") * n("width") * n("height")) / 1000000;
   const result = ready
-    ? `Package volume: ${((n("length") * n("width") * n("height")) / 1000000).toFixed(3)} m³` +
-      (n("weight") > 0 ? ` · Actual weight: ${n("weight").toLocaleString()} kg` : "") +
-      ". This is not a freight quote."
+    ? `Package volume: ${volume.toLocaleString("en-US", { maximumFractionDigits: 3 })} m³`
     : "Enter all three dimensions to calculate package volume.";
 
   return (
     <div id="calculator" className="tool-panel">
       <span className="micro">Shipment planning</span>
       <h3>Shipment size calculator</h3>
-      <p>Enter dimensions in cm for volume in m³. Add weight if known.</p>
-      <div className="calc-grid">
+      <p>Enter dimensions in cm to get the package volume in m³.</p>
+      <div className="calc-grid calc-grid-3">
         {CALC_FIELDS.map(([key, label, placeholder]) => (
           <div key={key}>
             <label htmlFor={`calc-${key}`}>{label}</label>
@@ -85,7 +83,6 @@ const Calculator = () => {
         ))}
       </div>
       <div className="tool-result" role="status" aria-live="polite">{result}</div>
-      <p>No freight rate or chargeable-weight divisor included. Ask OUMU for a quote.</p>
     </div>
   );
 };
@@ -98,7 +95,7 @@ const Tools = () => (
           <span className="micro">06 / Functional planning tools</span>
           <h2 className="display section-heading">Plan the next move.</h2>
         </div>
-        <p>Estimate shipment size or ask OUMU for an order update.</p>
+        <p>Work out package volume or ask OUMU for an order update.</p>
       </div>
       <div className="tool-grid">
         <TrackOrder />
