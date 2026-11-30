@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { services } from "../constants";
 import { service } from "../assets";
-import { CarouselSlider, Footer } from "../section";
+import { Footer } from "../section";
 import PageHeader from "../components/PageHeader";
 import { Eyebrow } from "../components/ui";
 
@@ -15,12 +15,6 @@ const ServicesPage = () => (
       image={service}
       subtitle="Explore the range of services we offer to streamline your business operations and ensure success in international trade."
     />
-
-    <section className="bg-forest pb-16">
-      <div className="wrap">
-        <CarouselSlider />
-      </div>
-    </section>
 
     <section className="section-y bg-cream">
       <div className="wrap">
