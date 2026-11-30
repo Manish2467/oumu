@@ -1,122 +1,30 @@
 import React, { useState } from "react";
 import { Splide, SplideSlide } from "@splidejs/react-splide";
 import "@splidejs/react-splide/css";
-import {
-  resource1,
-  resource2,
-  resource3,
-  resource4,
-  resource5,
-  resource6,
-} from "../assets/";
+import { resource1, resource2, resource3, resource4, resource5, resource6 } from "../assets/";
 
-const IMAGE_RESOURCES = [
-  resource1,
-  resource2,
-  resource3,
-  resource4,
-  resource5,
-  resource6,
-];
+const SLIDES = [resource1, resource2, resource3, resource4, resource5, resource6];
 
 const CarouselSlider = () => {
-  const [progress, setProgress] = useState(0);
+  const [progress, setProgress] = useState(100 / SLIDES.length);
 
   return (
-    <section className="w-full relative overflow-visible">
-
-      {/* Splide Carousel with Arrows */}
+    <div className="oumu-splide relative overflow-hidden rounded-[14px] bg-forest-2">
       <Splide
-        options={{
-          type: "fade",
-          height: "auto",
-          arrows: true,
-          pagination: false,
-          autoplay: true,
-          interval: 5000,
-          rewind: true,
-        }}
-        onMove={(splide) => {
-          const end = splide.Components.Controller.getEnd() + 1;
-          const rate = Math.min((splide.index + 1) / end, 1);
-          setProgress(rate * 100); // Update the progress bar width dynamically
-        }}
+        aria-label="OUMU in pictures"
+        options={{ type: "fade", rewind: true, arrows: true, pagination: false, autoplay: true, interval: 5000, height: "auto" }}
+        onMove={(splide) => setProgress(((splide.index + 1) / SLIDES.length) * 100)}
       >
-        {/* Slide 1 */}
-        <SplideSlide>
-          <div className="relative w-full h-80 sm:h-[400px] lg:h-[500px]">
-            <img
-              src={IMAGE_RESOURCES[0]}
-              alt="Slide 1"
-              className="w-full h-full object-cover opacity-80 transition-opacity duration-1000 ease-in-out"
-            />
-          </div>
-        </SplideSlide>
-
-        {/* Slide 2 */}
-        <SplideSlide>
-          <div className="relative w-full h-80 sm:h-[400px] lg:h-[500px]">
-            <img
-              src={IMAGE_RESOURCES[1]}
-              alt="Slide 2"
-              className="w-full h-full object-cover opacity-80 transition-opacity duration-1000 ease-in-out"
-            />
-          </div>
-        </SplideSlide>
-
-        {/* Slide 3 */}
-        <SplideSlide>
-          <div className="relative w-full h-80 sm:h-[400px] lg:h-[500px]">
-            <img
-              src={IMAGE_RESOURCES[2]}
-              alt="Slide 3"
-              className="w-full h-full object-cover opacity-80 transition-opacity duration-1000 ease-in-out"
-            />
-          </div>
-        </SplideSlide>
-
-        {/* Slide 4 */}
-        <SplideSlide>
-          <div className="relative w-full h-80 sm:h-[400px] lg:h-[500px]">
-            <img
-              src={IMAGE_RESOURCES[3]}
-              alt="Slide 4"
-              className="w-full h-full object-cover opacity-80 transition-opacity duration-1000 ease-in-out"
-            />
-          </div>
-        </SplideSlide>
-
-        {/* Slide 5 */}
-        <SplideSlide>
-          <div className="relative w-full h-80 sm:h-[400px] lg:h-[500px]">
-            <img
-              src={IMAGE_RESOURCES[4]}
-              alt="Slide 5"
-              className="w-full h-full object-cover opacity-80 transition-opacity duration-1000 ease-in-out"
-            />
-          </div>
-        </SplideSlide>
-
-        {/* Slide 6 */}
-        <SplideSlide>
-          <div className="relative w-full h-80 sm:h-[400px] lg:h-[500px]">
-            <img
-              src={IMAGE_RESOURCES[5]}
-              alt="Slide 6"
-              className="w-full h-full object-cover opacity-80 transition-opacity duration-1000 ease-in-out"
-            />
-          </div>
-        </SplideSlide>
+        {SLIDES.map((src, i) => (
+          <SplideSlide key={src}>
+            <img src={src} alt={`OUMU trade gallery ${i + 1}`} className="h-72 w-full object-cover sm:h-[420px] lg:h-[520px]" />
+          </SplideSlide>
+        ))}
       </Splide>
-
-      {/* Progress bar */}
-      <div className=" absolute -bottom-1 w-full bg-gray-300 h-1">
-        <div
-          className=" bg-blue-500 h-full"
-          style={{ width: `${progress}%` }}
-        ></div>
+      <div className="absolute inset-x-0 bottom-0 h-1 bg-white/20">
+        <div className="h-full bg-lime transition-[width] duration-500 ease-out" style={{ width: `${progress}%` }} />
       </div>
-    </section>
+    </div>
   );
 };
 

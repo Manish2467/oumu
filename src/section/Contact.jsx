@@ -1,48 +1,18 @@
 import React from "react";
-import {contact} from '../assets';
 import ContactForm from "../components/ContactForm";
+import { Eyebrow } from "../components/ui";
 
-const Contact = () => {
-  return (
-    <section className="pb-10 bg-blue-100 " id="contact">
-      {/* Top Hero Section */}
-      <div
-        className="relative w-full bg-cover bg-center px-6 sm:px-16 lg:px-32"
-        style={{
-          backgroundImage: `url(${contact})`,
-          height: "450px",
-        }}
-      >
-        {/* Overlay */}
-        <div className="absolute inset-0 bg-black opacity-50"></div>
-
-        {/* Content */}
-        <div className="relative z-10 pt-20 text-center max-w-4xl mx-auto text-white">
-          {/* Subtitle */}
-          <p className="text-blue-400 font-semibold text-lg mb-2">
-            Connect with OUMU
-          </p>
-
-          {/* Title */}
-          <h2 className="text-3xl sm:text-4xl font-bold leading-tight mb-4">
-            Your Gateway to Global Trade
-          </h2>
-          <div className="h-1 w-auto bg-blue-500 mb-5" />
-
-          {/* Description */}
-          <p className="text-lg sm:text-xl text-gray-200">
-            Explore the possibilities of international trade with OUMU. Whether
-            you aim to expand your market reach or find reliable manufacturers,
-            we’re here to guide you every step of the way.
-          </p>
-        </div>
+const Contact = ({ number = "08" }) => (
+  <section id="contact" className="section-y bg-forest text-white">
+    <div className="container-x">
+      <Eyebrow light>{number} / Get in touch</Eyebrow>
+      <div className="mb-14 grid items-end gap-5 md:grid-cols-[1fr_auto]">
+        <h2 className="reveal h-display">Let's make<br /><em className="text-lime">connections.</em></h2>
+        <p className="max-w-xs text-white/60">Tell us what you need. Whether you're a startup or an established company, we're here to guide you every step of the way.</p>
       </div>
-      {/* Contact Form Section */}
-      <div className="relative z-20 mt-[-70px] max-w-6xl mx-auto px-6 sm:px-16 lg:px-32">
-        <ContactForm />
-      </div>
-    </section>
-  );
-};
+      <ContactForm />
+    </div>
+  </section>
+);
 
 export default Contact;

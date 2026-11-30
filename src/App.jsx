@@ -1,18 +1,8 @@
 import React, { useEffect } from "react";
-import {
-  BrowserRouter as Router,
-  Route,
-  Routes,
-  useLocation,
-} from "react-router-dom";
+import { BrowserRouter as Router, Route, Routes, useLocation } from "react-router-dom";
 import { Header } from "./section";
-import {
-  AboutUs,
-  ContactUsPage,
-  HomePage,
-  ProductsPage,
-  Services,
-} from "./pages";
+import RouteEffects from "./components/RouteEffects";
+import { AboutUs, ContactUsPage, HomePage, ProductsPage, Services } from "./pages";
 
 const MailRedirect = () => {
   const location = useLocation();
@@ -27,23 +17,19 @@ const MailRedirect = () => {
   return null;
 };
 
-
-const App = () => {
-  return (
-    <Router>
-      <div>
-        <Header />
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/about" element={<AboutUs />} />
-          <Route path="/services" element={<Services />} />
-          <Route path="/products" element={<ProductsPage />} />
-          <Route path="/contact" element={<ContactUsPage />} />
-          <Route path="/mail" element={<MailRedirect />} />
-        </Routes>
-      </div>
-    </Router>
-  );
-};
+const App = () => (
+  <Router>
+    <RouteEffects />
+    <Header />
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/about" element={<AboutUs />} />
+      <Route path="/services" element={<Services />} />
+      <Route path="/products" element={<ProductsPage />} />
+      <Route path="/contact" element={<ContactUsPage />} />
+      <Route path="/mail" element={<MailRedirect />} />
+    </Routes>
+  </Router>
+);
 
 export default App;

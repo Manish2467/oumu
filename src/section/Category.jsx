@@ -1,49 +1,39 @@
 import React from "react";
-import Category from "../components/CategoryComponent";
+import { Link } from "react-router-dom";
 import { categories, categoriesProducts, categoryBackgrounds } from "../constants";
+import { slug } from "../utils/slug";
 
-const CategorySection = () => {
-  return (
-    <div className="mt-none bg-gray-900"> {/* Pure black background */}
-      {categories.map((category, index) => {
-        const bgImage = categoryBackgrounds[category.id];
-        const isLast = index === categories.length - 1;
 
-        return (
-          <section
-            key={category.id}
-            id={category.title.toLowerCase().replace(/ /g, "-")}
-            className="relative w-full bg-cover bg-center py-12 md:py-14 lg:py-16 xl:py-20"
-          >
-            {/* Background Image with Lower Opacity */}
-            <div
-              className="absolute inset-0 bg-cover bg-center"
-              style={{
-                backgroundImage: `url(${bgImage})`,
-                backgroundSize: "cover",
-                backgroundPosition: "center center",
-                backgroundRepeat: "no-repeat",
-                opacity: 0.4,
-              }}
-            ></div>
-
-            {/* Strong Dark Overlay for High Contrast */}
-            <div className="absolute inset-0" style={{ backgroundColor: "rgba(0, 0, 0, 0.2)" }}></div>
-
-            {/* Category Content */}
-            <div className="relative mx-auto max-w-screen-xl px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20">
-              <Category categoryName={category.title} products={categoriesProducts[category.id] || []} />
+const CategorySection = () => (
+  <div className="bg-cream">
+    {categories.map((category, i) => {
+      const items = categoriesProducts[category.id] || [];
+      return (
+        <section key={category.id} id={slug(category.title)} className="scroll-mt-24 border-t border-ink/10 py-14 md:py-20">
+          <div className="container-x grid gap-8 lg:grid-cols-[360px_1fr]">
+            <div className="lg:sticky lg:top-28 lg:self-start">
+              <div className="mb-5 aspect-[16/10] overflow-hidden rounded-[14px] bg-[#a9aea5]">
+                <img src={categoryBackgrounds[category.id]} alt="" loading="lazy" className="h-full w-full object-cover" />
+              </div>
+              <p className="eyebrow mb-2">Sector {String(i + 1).padStart(2, "0")} · {items.length} product lines</p>
+              <h2 className="mb-5 text-3xl font-semibold tracking-[-0.03em]">{category.title}</h2>
+              <Link to={`/contact?product=${encodeURIComponent(category.title)}`} className="btn btn-dark px-5" aria-label={`Request a quote for ${category.title}`}>
+                Request a quote
+                <span className="btn-arrow" aria-hidden="true">→</span>
+              </Link>
             </div>
-
-            {/* Subtle Separator for Smooth Transition */}
-            {!isLast && (
-              <div className="absolute bottom-0 left-0 w-full h-6 sm:h-8 bg-gradient-to-b from-transparent to-gray-900"></div>
-            )}
-          </section>
-        );
-      })}
-    </div>
-  );
-};
+            <ul className="grid content-start gap-2 sm:grid-cols-2 xl:grid-cols-3">
+              {items.map((p) => (
+                <li key={p.id} className="panel px-4 py-3.5 text-sm transition hover:border-forest hover:bg-white">
+                  {p.name}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      );
+    })}
+  </div>
+);
 
 export default CategorySection;

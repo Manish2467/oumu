@@ -2,7 +2,200 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
+@layer base {
+  html {
     scroll-behavior: smooth;
   }
-  
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+    overflow-x: hidden;
+  }
+  em {
+    @apply font-serif italic font-normal tracking-normal;
+  }
+  ::selection {
+    @apply bg-lime text-forest;
+  }
+}
+
+@layer components {
+  .container-x {
+    width: min(1240px, 100% - 32px);
+    margin-inline: auto;
+  }
+  @media (min-width: 720px) {
+    .container-x {
+      width: min(1240px, 100% - 64px);
+    }
+  }
+
+  .section-y {
+    padding-block: clamp(72px, 10vw, 140px);
+  }
+
+  .eyebrow {
+    @apply mb-6 text-[11px] uppercase tracking-[0.14em] text-moss;
+  }
+  .eyebrow-light {
+    @apply text-white/60;
+  }
+
+  .h-display {
+    font-size: clamp(40px, 6vw, 76px);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    @apply font-semibold;
+  }
+  .h-display em {
+    font-size: 1.04em;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center gap-3 rounded-full border border-transparent py-3 pl-[22px] pr-3.5 text-sm font-semibold transition duration-300 ease-out hover:-translate-y-0.5;
+  }
+  .btn-arrow {
+    @apply grid h-[30px] w-[30px] place-items-center rounded-full bg-forest text-lime transition-transform duration-300 ease-out;
+  }
+  .btn:hover .btn-arrow {
+    transform: rotate(-45deg);
+  }
+  .btn-lime {
+    @apply bg-lime text-forest;
+  }
+  .btn-dark {
+    @apply bg-forest text-white;
+  }
+  .btn-dark .btn-arrow {
+    @apply bg-lime text-forest;
+  }
+  .btn-ghost {
+    @apply border-white/40 px-4 py-2 text-xs text-white hover:border-lime hover:bg-lime hover:text-forest;
+  }
+  .btn-outline {
+    @apply border-ink/15 px-5 text-ink hover:border-forest hover:bg-forest hover:text-white;
+  }
+
+  /* Form fields */
+  .field-label {
+    @apply mb-1.5 block text-[11px] uppercase tracking-[0.08em] text-moss;
+  }
+  .field-input {
+    @apply w-full rounded-[10px] border border-ink/15 bg-white px-3.5 py-3 text-ink transition placeholder:text-ink/40 focus:border-forest focus:outline-none focus:ring-[3px] focus:ring-lime/60;
+  }
+  .field-input.is-invalid {
+    @apply border-red-700;
+  }
+
+  .chip {
+    @apply rounded-full border px-3 py-1.5 text-xs;
+  }
+
+  .panel {
+    @apply rounded-[14px] border border-ink/10 bg-paper;
+  }
+}
+
+/* ---------- Scroll reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Accordion / collapsible (grid-rows trick) ---------- */
+.collapse-y {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.collapse-y > * {
+  overflow: hidden;
+}
+.collapse-y.is-open {
+  grid-template-rows: 1fr;
+}
+
+/* ---------- Step progress bar ---------- */
+@keyframes step-progress {
+  to {
+    width: 100%;
+  }
+}
+.step-progress {
+  animation: step-progress var(--dur, 5s) linear forwards;
+}
+.is-paused .step-progress {
+  animation-play-state: paused;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fade-up {
+  animation: fade-up 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+.fade-in {
+  animation: fade-in 0.3s ease both;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+input[type="range"] {
+  accent-color: #1b2419;
+}
+
+/* Splide (services carousel) theming */
+.oumu-splide .splide__arrow {
+  background: #d4f25a;
+  opacity: 1;
+  width: 3rem;
+  height: 3rem;
+}
+.oumu-splide .splide__arrow svg {
+  fill: #1b2419;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Detail cards: open the extra text on hover / keyboard focus */
+.group:hover .hover-open,
+.group:focus-visible .hover-open {
+  grid-template-rows: 1fr;
+}

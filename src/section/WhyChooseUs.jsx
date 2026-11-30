@@ -1,32 +1,27 @@
 import React from "react";
 import { items } from "../constants";
+import { Eyebrow } from "../components/ui";
 
-const WhyChooseUs = () => {
-  return (
-    <section className="py-16 bg-white">
-      <div className="max-w-screen-xl mx-auto px-4 sm:px-6">
-        <h2 className="text-3xl font-bold text-center text-cyan-700 mb-12">
-          Why Choose Us
-        </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {items.map((item, index) => (
-            <div
-              key={index}
-              className="flex flex-col items-center bg-gray-100 p-6 rounded-lg shadow hover:shadow-lg hover:scale-105 transition-transform"
-            >
-              <div className="text-blue-600 text-3xl mb-4">{item.icon}</div>
-              <h3 className="text-lg font-bold text-gray-800 mb-2">
-                {item.title}
-              </h3>
-              <p className="text-sm text-gray-600 text-center">
-                {item.description}
-              </p>
+const WhyChooseUs = ({ number = "02" }) => (
+  <section className="section-y bg-cream">
+    <div className="container-x">
+      <Eyebrow>{number} / Why Yiwu, why OUMU</Eyebrow>
+      <h2 className="reveal h-display mb-14 max-w-3xl">
+        Why businesses <em>choose us.</em>
+      </h2>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {items.map((item, i) => (
+          <div key={item.title} className="panel reveal group flex min-h-[240px] flex-col justify-between p-6 transition duration-500 ease-out hover:-translate-y-1.5 hover:bg-forest hover:text-white">
+            <span className="text-[11px] uppercase tracking-[0.14em] text-moss group-hover:text-lime">0{i + 1}</span>
+            <div>
+              <h3 className="mb-2 text-xl font-medium tracking-[-0.02em]">{item.title}</h3>
+              <p className="text-sm text-moss group-hover:text-white/65">{item.description}</p>
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default WhyChooseUs;

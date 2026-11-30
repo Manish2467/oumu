@@ -1,18 +1,30 @@
-import React from 'react'
-import { Hero, AboutUs, Services, Resources, Testimonials, Contact, Footer } from '../section';
+import React from "react";
+import {
+  Hero,
+  Services,
+  GlobalReach,
+  HowItWorks,
+  Details,
+  Resources,
+  PlanningTools,
+  Testimonials,
+  Contact,
+  Footer,
+} from "../section";
 
-const HomePage = () => {
-    return (
-        <div>
-          <Hero />
-          <AboutUs />
-          <Services />
-          <Resources />
-          <Testimonials />
-          <Contact />
-          <Footer />
-        </div>
-      );
-    }
+const HomePage = () => (
+  <main>
+    <Hero />
+    <Services />
+    <GlobalReach />
+    <HowItWorks />
+    <Details />
+    <Resources />
+    <PlanningTools />
+    <Testimonials />
+    <Contact />
+    <Footer />
+  </main>
+);
 
-export default HomePage
+export default HomePage;

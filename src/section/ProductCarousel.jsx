@@ -1,63 +1,57 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
+
+const INTERVAL = 5000;
 
 const ProductCarousel = ({ images }) => {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % images.length);
-    }, 5000);
-    return () => clearInterval(interval);
-  }, [images.length]);
+    if (paused) return undefined;
+    const t = setTimeout(() => setActive((p) => (p + 1) % images.length), INTERVAL);
+    return () => clearTimeout(t);
+  }, [active, paused, images.length]);
+
+  const go = (i) => setActive((i + images.length) % images.length);
 
   return (
-    <div className="relative w-full h-[400px] md:h-[500px] lg:h-[600px] rounded-xl overflow-hidden shadow-xl bg-black flex items-center justify-center">
-      {/* Image Container */}
-      <div className="relative w-full h-full flex items-center justify-center">
-        {images.map((img, index) => (
-          <div
-            key={index}
-            className={`absolute inset-0 flex items-center justify-center transition-opacity duration-700 ease-in-out ${
-              index === activeIndex ? "opacity-100" : "opacity-0"
-            }`}
-          >
-            <img
-              src={img}
-              alt={`Product ${index + 1}`}
-              className="w-auto h-full max-h-full max-w-full object-contain"
-            />
-          </div>
+    <div
+      className="relative overflow-hidden rounded-[14px] bg-ink"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      aria-roledescription="carousel"
+    >
+      <div className="relative h-[360px] md:h-[480px] lg:h-[560px]">
+        {images.map((img, i) => (
+          <img
+            key={img}
+            src={img}
+            alt={`Product ${i + 1} of ${images.length}`}
+            loading={i === 0 ? "eager" : "lazy"}
+            className={`absolute inset-0 m-auto h-full w-full object-contain transition-opacity duration-700 ease-in-out ${i === active ? "opacity-100" : "opacity-0"}`}
+          />
         ))}
       </div>
 
-      {/* Progress Bar */}
-      <div className="absolute bottom-4 left-0 right-0 px-4">
-        <div className="flex space-x-1">
-          {images.map((_, index) => (
-            <div key={index} className="h-1 bg-gray-300 flex-1 rounded-full">
-              <div
-                className={`h-full bg-blue-500 rounded-full transition-all duration-[5000ms] ${
-                  index === activeIndex ? "w-full" : "w-0"
-                }`}
-              />
-            </div>
-          ))}
+      <div className="absolute inset-x-4 bottom-4 flex items-center gap-3">
+        <span className="rounded-full bg-ink/70 px-3 py-1 text-xs text-white backdrop-blur">
+          {String(active + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}
+        </span>
+        <div className="h-1 flex-1 overflow-hidden rounded-full bg-white/20">
+          <div key={`${active}-${paused}`} className={`h-full bg-lime ${paused ? "w-0" : "step-progress"}`} style={{ "--dur": `${INTERVAL}ms`, width: paused ? "0%" : undefined }} />
         </div>
       </div>
 
-      {/* Navigation Arrows */}
-      <button
-        onClick={() => setActiveIndex((prev) => (prev > 0 ? prev - 1 : images.length - 1))}
-        className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white/80 p-3 rounded-full hover:bg-white shadow-lg transition-all"
-      >
-        ❮
-      </button>
-      <button
-        onClick={() => setActiveIndex((prev) => (prev < images.length - 1 ? prev + 1 : 0))}
-        className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white/80 p-3 rounded-full hover:bg-white shadow-lg transition-all"
-      >
-        ❯
-      </button>
+      {[["Previous", -1, "left-4", "←"], ["Next", 1, "right-4", "→"]].map(([label, d, pos, ch]) => (
+        <button
+          key={label}
+          onClick={() => go(active + d)}
+          aria-label={`${label} image`}
+          className={`absolute ${pos} top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-lime text-lg text-forest shadow-lg transition hover:scale-105`}
+        >
+          {ch}
+        </button>
+      ))}
     </div>
   );
 };

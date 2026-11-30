@@ -1,14 +1,6 @@
-import React from 'react';
-import Topbar from '../components/Topbar';
-import Navbar from '../components/Navbar';
+import React from "react";
+import Navbar from "../components/Navbar";
 
-const Header = () => {
-  return (
-    <header>
-      <Topbar />
-      <Navbar />
-    </header>
-  );
-};
+const Header = () => <Navbar />;
 
 export default Header;

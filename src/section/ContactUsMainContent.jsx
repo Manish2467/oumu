@@ -1,113 +1,79 @@
 import React from "react";
 import { qr1, qr2 } from "../assets";
+import { corePrinciples } from "../constants";
+import { contact } from "../constants/site";
+import { Eyebrow } from "../components/ui";
 
-const ContactUsMainContent = () => {
-  return (
-    <div className="max-w-7xl mx-auto pb-10 mt-3 px-4 sm:px-6 lg:px-8">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-        {/* Left Side - Description */}
-        <div className="space-y-6">
-          <h2 className="text-3xl font-bold text-cyan-800">
-            Why Choose Yiwu & Oumu International Trading?
-          </h2>
+const yiwuPoints = [
+  "One-stop shopping across 1,901 categories at factory prices",
+  "Small quantity orders with mixed-container options",
+  "Fast delivery — most products shipped within 1 week",
+  "Professional quality control & payment protection",
+  "Certification documentation support",
+];
 
-          <div className="space-y-4 text-gray-700">
-            <p className="text-lg">
-              Yiwu International Trade Market, the world's largest wholesale
-              market with over 65,000 stores, offers:
-            </p>
-
-            <ul className="list-disc pl-6 space-y-3">
-              <li>
-                One-stop shopping across 1901 categories at factory prices
-              </li>
-              <li>Small quantity orders with mixed-container options</li>
-              <li>Fast delivery (most products shipped within 1 week)</li>
-              <li>Professional quality control & payment protection</li>
-              <li>Certification documentation support</li>
-            </ul>
-
-            <p className="text-lg pt-4">
-              Oumu International Trading Co., Ltd (established 2024) operates on
-              six core principles:
-            </p>
-
-            <div className="grid grid-cols-2 gap-4">
-              <div className="p-3 bg-cyan-50 rounded-lg">Simplicity</div>
-              <div className="p-3 bg-cyan-50 rounded-lg">Priority</div>
-              <div className="p-3 bg-cyan-50 rounded-lg">Win-Win</div>
-              <div className="p-3 bg-cyan-50 rounded-lg">Efficiency</div>
-              <div className="p-3 bg-cyan-50 rounded-lg">Responsibility</div>
-              <div className="p-3 bg-cyan-50 rounded-lg">Details</div>
-            </div>
-
-            <p className="text-lg">
-              We focus on process excellence rather than pushing orders,
-              believing that perfect solutions naturally lead to successful
-              transactions.
-            </p>
-          </div>
-        </div>
-
-        {/* Right Side - Contact Details & QR Codes */}
-        <div className="p-8 bg-slate-50">
-          <div className="space-y-8">
-            <div>
-              <h3 className="text-2xl font-semibold text-cyan-800 mb-4">
-                Contact Details
-              </h3>
-              <div className="space-y-2">
-                <p className="flex items-center">
-                  <i className="fas fa-map-marker-alt mr-2 text-cyan-700"></i>
-                  Yiwu International Trade Market, Zhejiang, China
-                </p>
-                <p className="flex items-center">
-                  <i className="fas fa-phone-alt mr-2 text-cyan-700"></i>
-                  (+86) 1500-1982-723 (24/7 Available)
-                </p>
-                <p className="flex items-center font-bold text-cyan-700">
-                  🇩🇪 <span className="ml-2 text-black font-normal">+49-162 9650322</span>
-                </p>
-                <p className="flex items-center font-bold text-cyan-700">
-                  🇺🇸 <span className="ml-2 text-black font-normal">+1 (512) 792-6110</span>
-                </p>
-                <p className="flex items-center">
-                  <i className="fas fa-envelope mr-2 text-cyan-700"></i>
-                  info@oumutradings.com
-                </p>
-              </div>
-            </div>
-
-            <div className="border-t pt-8">
-              <h3 className="text-xl font-semibold text-cyan-800 mb-4">
-                Scan to Connect
-              </h3>
-              <div className="grid grid-cols-2 gap-6">
-                <div className="text-center">
-                  <img
-                    src={qr2}
-                    alt="WhatsApp QR Code"
-                    className="mx-auto w-48 h-48 object-contain mb-2"
-                  />
-                  <span className="text-sm text-gray-600">
-                    WhatsApp Business
-                  </span>
-                </div>
-                <div className="text-center">
-                  <img
-                    src={qr1}
-                    alt="WeChat QR Code"
-                    className="mx-auto w-48 h-48 object-contain mb-2"
-                  />
-                  <span className="text-sm text-gray-600">WeChat Official</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+const ContactUsMainContent = () => (
+  <section className="section-y bg-cream">
+    <div className="container-x grid gap-12 lg:grid-cols-[1.2fr_1fr]">
+      <div>
+        <Eyebrow>03 / Why Yiwu &amp; OUMU</Eyebrow>
+        <h2 className="reveal h-display mb-8">
+          The world's largest <em>wholesale market.</em>
+        </h2>
+        <p className="reveal mb-6 max-w-2xl text-[17px] text-[#3e443b]">
+          Yiwu International Trade Market, with over 65,000 stores, offers:
+        </p>
+        <ul className="reveal mb-10 border-t border-ink/10">
+          {yiwuPoints.map((p, i) => (
+            <li key={p} className="grid grid-cols-[40px_1fr] gap-3 border-b border-ink/10 py-3.5">
+              <span className="text-xs text-moss">0{i + 1}</span>
+              <span>{p}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mb-4 text-[17px] text-[#3e443b]">
+          Oumu International Trading Co., Ltd (established 2024) operates on six core principles:
+        </p>
+        <ul className="mb-6 flex flex-wrap gap-2">
+          {corePrinciples.map((c) => (
+            <li key={c.title} className="chip border-ink/10 bg-paper px-4 py-2 text-sm capitalize">{c.title.toLowerCase()}</li>
+          ))}
+        </ul>
+        <p className="max-w-2xl text-[17px] text-[#3e443b]">
+          We focus on process excellence rather than pushing orders, believing that perfect solutions naturally lead to
+          successful transactions.
+        </p>
       </div>
+
+      <aside className="panel reveal self-start p-6 sm:p-8">
+        <Eyebrow className="mb-3">Contact details</Eyebrow>
+        <ul className="space-y-2.5 text-[15px]">
+          <li>Yiwu International Trade Market, Zhejiang, China</li>
+          {contact.phones.map((p, i) => (
+            <li key={p.tel}>
+              <a href={`tel:${p.tel}`} className="hover:underline"><span aria-hidden="true">{p.flag}</span> {p.display}</a>
+              {i === 0 && <span className="ml-2 rounded-full bg-lime px-2 py-0.5 text-[11px] font-semibold text-forest">24/7</span>}
+            </li>
+          ))}
+          <li><a href={`mailto:${contact.email}`} className="hover:underline">{contact.email}</a></li>
+        </ul>
+        <div className="mt-8 border-t border-ink/10 pt-6">
+          <h3 className="mb-4 text-lg font-medium">Scan to connect</h3>
+          <div className="grid grid-cols-2 gap-4">
+            {[[qr2, "WhatsApp Business"], [qr1, "WeChat Official"]].map(([src, label]) => (
+              <figure key={label} className="text-center">
+                <img src={src} alt={`${label} QR code`} className="mx-auto aspect-square w-full max-w-[180px] rounded-xl border border-ink/10 bg-white object-contain p-2" />
+                <figcaption className="mt-2 text-sm text-moss">{label}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn btn-dark mt-6 w-full justify-center">
+            Open WhatsApp chat
+          </a>
+        </div>
+      </aside>
     </div>
-  );
-};
+  </section>
+);
 
 export default ContactUsMainContent;

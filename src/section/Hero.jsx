@@ -1,46 +1,59 @@
-import React from "react";
-import hero from "../assets/hero.png";
+import React, { useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
+import { shipyard1 } from "../assets";
+import { ArrowButton } from "../components/ui";
+
+const chips = ["Verified factories", "Quality control", "Mixed containers", "Customs & shipping"];
 
 const Hero = () => {
+  const bg = useRef(null);
+
+  // Gentle parallax on the background image.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const y = window.scrollY;
+        if (bg.current && y < window.innerHeight) bg.current.style.transform = `scale(1.08) translateY(${y * 0.18}px)`;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", onScroll); };
+  }, []);
+
   return (
-    <section
-      id="home"
-      className="relative w-full min-h-screen bg-cover bg-center"
-      style={{ backgroundImage: `url(${hero})` }}
-    >
-      {/* Overlay */}
-      <div className="absolute inset-0 bg-black opacity-50"></div>
+    <section id="home" className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden bg-forest text-white">
+      <div ref={bg} className="absolute inset-0 -top-[5%] scale-[1.08] bg-cover bg-center will-change-transform" style={{ backgroundImage: `url(${shipyard1})` }} />
+      <div className="absolute inset-0 bg-gradient-to-b from-ink/60 via-ink/30 to-ink/90" />
 
-      {/* Content */}
-      <div className="relative z-10 w-full flex flex-col xl:flex-row justify-start items-start px-6 sm:px-16 lg:px-32 py-28">
-        <div className="w-full xl:w-2/5 text-left max-w-4xl bg-slate-900 bg-opacity-80 p-8 rounded-lg">
-          {/* Subtitle */}
-          <p className="text-lg font-semibold text-blue-500">Explore OUMU</p>
-
-          {/* Title */}
-          <h1 className="mt-6 text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-tight">
-            Connecting You
-            <br /> to Global <br /> Opportunities
-          </h1>
-
-          {/* Line Under Title */}
-          <div className="mt-3 h-1 w-5/6 bg-blue-500" />
-
-          {/* Description */}
-          <p className="text-lg sm:text-xl text-white font-semibold mt-4 mb-8 max-w-sm sm:max-w-md">
-            OUMU specializes in facilitating seamless trade between businesses
-            and Chinese manufacturers. Our comprehensive import-export services
-            are designed to simplify your sourcing journey, ensuring you access
-            quality products at competitive prices. Whether you're a startup or
-            an established company, we empower your success in expanding your
-            market reach.
-          </p>
-
-          {/* Button */}
-          <button className="bg-blue-600 text-white font-bold py-3 px-6 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400">
-            CONTACT US TODAY
-          </button>
+      <div className="container-x relative pb-12 pt-36">
+        <h1 className="reveal mb-8 text-[clamp(56px,10vw,148px)] font-semibold leading-[0.9] tracking-[-0.055em]">
+          Trade without
+          <br />
+          <em className="text-[1.04em] text-lime">the distance.</em>
+        </h1>
+        <p className="reveal mb-3 max-w-lg text-[clamp(20px,2.2vw,28px)] leading-tight tracking-[-0.02em]">
+          China sourcing &amp; shipping — from factory to your door.
+        </p>
+        <p className="reveal mb-8 max-w-md text-[15px] text-white/70">
+          OUMU connects businesses with trusted Chinese manufacturers and handles everything from sourcing to
+          delivery — so you get quality products at competitive prices.
+        </p>
+        <div className="reveal flex flex-wrap items-center gap-4">
+          <ArrowButton to="/contact">Get a quote</ArrowButton>
+          <ul className="flex flex-wrap gap-2">
+            {chips.map((c) => (
+              <li key={c} className="chip border-white/20 bg-white/5 backdrop-blur">✓ {c}</li>
+            ))}
+          </ul>
         </div>
+      </div>
+
+      <div className="container-x relative flex flex-wrap justify-between gap-4 border-t border-white/10 pb-6 pt-5 text-[11px] uppercase tracking-[0.14em] text-white/60">
+        <span>Sourcing · Inspection · Shipping · Yiwu, China</span>
+        <Link to="/#services" className="transition hover:text-lime">Scroll to explore ↓</Link>
       </div>
     </section>
   );

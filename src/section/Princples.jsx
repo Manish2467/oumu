@@ -1,51 +1,58 @@
-import React from "react";
-import Card from "../components/Card";
+import React, { useState } from "react";
 import { corePrinciples } from "../constants";
-import { principle } from "../assets";
+import { Eyebrow } from "../components/ui";
 
-const Principles = () => {
+const toTitle = (s) => s.charAt(0) + s.slice(1).toLowerCase();
+
+const Principles = ({ number = "03" }) => {
+  const [active, setActive] = useState(0);
+  const p = corePrinciples[active];
+
   return (
-    <section className="relative pb-16 bg-blue-100">
-      {/* Background Image */}
-      <div
-        className="relative w-full bg-cover bg-center"
-        style={{
-          backgroundImage: `url(${principle})`,
-          height: "500px",
-        }}
-      >
-        {/* Overlay */}
-        <div className="absolute inset-0 bg-black opacity-50"></div>
-
-        {/* Description Content */}
-        <div className="relative z-10 pt-20 text-center max-w-4xl mx-auto text-white">
-          <p className="text-blue-400 font-semibold text-lg mb-2">
-            Guiding Our Business Philosophy
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-bold leading-tight mb-4">
-            Our 6 Key Principles
+    <section className="section-y bg-forest text-white">
+      <div className="container-x">
+        <Eyebrow light>{number} / Guiding our business philosophy</Eyebrow>
+        <div className="mb-14 grid items-end gap-5 md:grid-cols-[1fr_auto]">
+          <h2 className="reveal h-display">
+            Our six key <em className="text-lime">principles.</em>
           </h2>
-          <div className="h-1 w-auto bg-blue-500 mb-5" />
-          <p className="text-lg sm:text-xl text-gray-200">
-            As one of the many trading companies in Yiwu, we always adhere to
-            six principles: simplicity, priority, win-win, efficiency,
-            responsibility, and details. We believe quality customers will recognize and
-            support our philosophy.
+          <p className="max-w-sm text-white/60">
+            Simplicity, priority, win-win, efficiency, responsibility and details. We believe quality customers will
+            recognise and support our philosophy.
           </p>
         </div>
-      </div>
 
-      {/* Principle Cards */}
-      <div className="relative -mt-28 px-6 sm:px-16 lg:px-32">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-screen-xl mx-auto">
-          {corePrinciples.map((principle, index) => (
-            <Card
-              key={index}
-              icon={principle.icon}
-              title={principle.title}
-              description={principle.description}
-            />
-          ))}
+        <div className="grid gap-6 lg:grid-cols-[1fr_1.1fr]">
+          <ul className="border-t border-white/10" role="tablist" aria-label="Principles">
+            {corePrinciples.map((c, i) => (
+              <li key={c.title} className="border-b border-white/10">
+                <button
+                  role="tab"
+                  aria-selected={i === active}
+                  onClick={() => setActive(i)}
+                  onMouseEnter={() => setActive(i)}
+                  className="group grid w-full grid-cols-[48px_1fr_auto] items-center gap-4 py-5 text-left"
+                >
+                  <span className="text-xs text-white/50">0{i + 1}</span>
+                  <span className={`text-[clamp(22px,2.6vw,32px)] font-medium tracking-[-0.02em] transition duration-300 ease-out ${i === active ? "translate-x-2 text-lime" : "group-hover:translate-x-2"}`}>
+                    {toTitle(c.title)}
+                  </span>
+                  <span className={`transition ${i === active ? "text-lime" : "text-white/30"}`}>→</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+
+          <div key={active} className="fade-up flex min-h-[280px] flex-col justify-between rounded-[14px] bg-lime p-8 text-forest">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] uppercase tracking-[0.14em] text-forest/70">Principle 0{active + 1} of 06</span>
+              <span className="grid h-14 w-14 place-items-center rounded-2xl border border-forest/20">{p.icon}</span>
+            </div>
+            <div>
+              <h3 className="mb-3 text-4xl font-semibold tracking-[-0.03em]">{toTitle(p.title)}</h3>
+              <p className="max-w-lg text-lg leading-snug">{p.description}</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
