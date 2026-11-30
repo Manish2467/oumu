@@ -43,14 +43,22 @@ const Principles = ({ number = "03" }) => {
             ))}
           </ul>
 
-          <div key={active} className="fade-up flex min-h-[280px] flex-col justify-between rounded-sm bg-lime p-8 text-forest">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] uppercase tracking-[0.14em] text-forest/70">Principle 0{active + 1} of 06</span>
-              <span className="grid h-14 w-14 place-items-center rounded-2xl border border-forest/20">{p.icon}</span>
+          <div key={active} className="fade-up flex min-h-[320px] flex-col justify-between gap-10 rounded-sm bg-lime p-7 text-ink sm:p-10 lg:p-12">
+            <div className="flex items-start justify-between gap-6">
+              <span className="text-xs font-bold uppercase tracking-[0.16em] text-ink/70">
+                Principle 0{active + 1} of 06
+              </span>
+              <span className="grid h-16 w-16 flex-none place-items-center rounded-2xl border border-ink/20 sm:h-20 sm:w-20 [&_svg]:h-8 [&_svg]:w-8 sm:[&_svg]:h-10 sm:[&_svg]:w-10">
+                {p.icon}
+              </span>
             </div>
             <div>
-              <h3 className="mb-3 text-4xl font-display font-extrabold tracking-[-0.05em]">{toTitle(p.title)}</h3>
-              <p className="max-w-lg text-lg leading-snug">{p.description}</p>
+              <h3 className="mb-5 font-display text-[clamp(44px,5.5vw,96px)] font-extrabold leading-[0.95] tracking-[-0.06em]">
+                {toTitle(p.title)}
+              </h3>
+              <p className="max-w-2xl text-[clamp(19px,1.9vw,30px)] font-medium leading-[1.35] tracking-[-0.01em]">
+                {p.description}
+              </p>
             </div>
           </div>
         </div>
