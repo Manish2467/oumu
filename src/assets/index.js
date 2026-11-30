@@ -37,6 +37,13 @@ import shipyard2 from './Products/shipyard_2.jpg';
 import solarPanel1 from './Products/solar_panel_1.jpg';
 import solarPanel2 from './Products/solar_panel_2.jpg';
 import windturbine1 from './Products/wind_turbines_1.jpg';
+import smartphone from './Products/smartphone.jpg';
+import earbuds from './Products/earbuds.jpg';
+import riceCooker from './Products/rice_cooker.jpg';
+import cookware from './Products/cookware.jpg';
+import ledBulb from './Products/led_bulb.jpg';
+import backpack from './Products/backpack.jpg';
+import waterBottle from './Products/water_bottle.jpg';
 import hardware from './hardware.png'
 import healthCare from './healthCare.png'
 import heavyEquipment from './heavyequipment.png'
@@ -48,6 +55,13 @@ import sports from './sports.png'
 import surgical from './surgical.png'
 
 export {
+    smartphone,
+    earbuds,
+    riceCooker,
+    cookware,
+    ledBulb,
+    backpack,
+    waterBottle,
     hero,
     product,
     logo,

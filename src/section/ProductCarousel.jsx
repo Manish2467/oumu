@@ -4,7 +4,7 @@ const INTERVAL = 5000;
 
 /**
  * Product photo carousel with captions and a thumbnail strip.
- * `items`: [{ src, name, category, fit: "cover" | "contain", bg }]
+ * `items`: [{ src, name, category, fit: "cover" | "contain" }] — "contain" shows the whole photo over a blurred fill.
  */
 const ProductCarousel = ({ items }) => {
   const [active, setActive] = useState(0);
@@ -37,11 +37,15 @@ const ProductCarousel = ({ items }) => {
             style={{ background: it.bg || "#1b211f" }}
             aria-hidden={i !== active}
           >
+            {it.fit === "contain" && (
+              // Blurred copy of the photo fills the frame so tall shots don't show hard edges.
+              <img src={it.src} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full scale-110 object-cover blur-2xl brightness-95" />
+            )}
             <img
               src={it.src}
               alt={it.name}
               loading={i === 0 ? "eager" : "lazy"}
-              className={`h-full w-full ${it.fit === "contain" ? "object-contain p-6 sm:p-10" : "object-cover"}`}
+              className={`relative h-full w-full ${it.fit === "contain" ? "object-contain" : "object-cover"}`}
             />
           </div>
         ))}
@@ -80,9 +84,8 @@ const ProductCarousel = ({ items }) => {
             aria-label={`Show ${it.name}`}
             aria-current={i === active}
             className={`h-16 w-20 flex-none overflow-hidden rounded-sm border-2 transition ${i === active ? "border-ink" : "border-transparent opacity-60 hover:opacity-100"}`}
-            style={{ background: it.bg || "#1b211f" }}
           >
-            <img src={it.src} alt="" loading="lazy" className={`h-full w-full ${it.fit === "contain" ? "object-contain p-1" : "object-cover"}`} />
+            <img src={it.src} alt="" loading="lazy" className="h-full w-full object-cover" />
           </button>
         ))}
       </div>

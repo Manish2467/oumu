@@ -39,12 +39,15 @@ import {
 } from "react-icons/fa";
 
 import {
+  smartphone,
+  earbuds,
+  riceCooker,
+  cookware,
+  ledBulb,
+  backpack,
+  waterBottle,
   beautyProducts,
   electronics,
-  ev_charger_5,
-  ev_charger_7,
-  ev_charger_8,
-  ev_charger_9,
   hardware,
   healthCare,
   heavyEquipment,
@@ -58,9 +61,6 @@ import {
   resource6,
   sports,
   surgical,
-  tempo1,
-  tempo3,
-  tempo5,
   solarPanel2,
 } from "../assets";
 
@@ -299,18 +299,19 @@ export const categoriesProducts = {
   ],
 };
 
-// Products page carousel: real product photos, chosen for the Nepal market
-// (electric tempos, EV charging, solar). No port/logistics shots.
-// fit "cover" fills the frame (photos); "contain" keeps cut-out product shots whole on their own background.
+// Products page carousel: everyday products with a large market in Nepal.
+// Photos in assets/Products (smartphone, earbuds, rice_cooker, cookware, led_bulb, backpack,
+// water_bottle) are from Unsplash under the Unsplash License — see assets/Products/CREDITS.md.
+// fit "cover" fills the frame; "contain" shows the whole (tall) photo over a blurred fill.
 export const productShowcase = [
-  { src: ev_charger_8, name: "DC fast EV chargers", category: "EV Charging", fit: "cover" },
-  { src: tempo3, name: "Electric tempo", category: "Electric Vehicles", fit: "contain", bg: "#ffffff" },
-  { src: ev_charger_9, name: "EV charging stations", category: "EV Charging", fit: "cover" },
-  { src: tempo1, name: "Passenger tempo", category: "Vehicles", fit: "contain", bg: "#ffffff" },
+  { src: smartphone, name: "Smartphones", category: "Mobile & Accessories", fit: "cover" },
+  { src: riceCooker, name: "Rice cookers", category: "Home Appliances", fit: "cover" },
+  { src: earbuds, name: "Wireless earbuds", category: "Mobile & Accessories", fit: "cover" },
+  { src: cookware, name: "Cookware & steamers", category: "Kitchenware", fit: "contain" },
+  { src: ledBulb, name: "LED bulbs", category: "Lighting", fit: "cover" },
+  { src: backpack, name: "Backpacks & school bags", category: "Bags", fit: "cover" },
+  { src: waterBottle, name: "Steel water bottles", category: "Household", fit: "cover" },
   { src: solarPanel2, name: "Solar panels", category: "Solar Energy", fit: "cover" },
-  { src: ev_charger_7, name: "EV charging cabinet", category: "EV Charging", fit: "contain", bg: "#ffffff" },
-  { src: tempo5, name: "Covered passenger tempo", category: "Vehicles", fit: "contain", bg: "#ffffff" },
-  { src: ev_charger_5, name: "Dual-connector EV charger", category: "EV Charging", fit: "contain", bg: "#000000" },
 ];
 
 export const productDetails = [
