@@ -27,7 +27,7 @@ const Product = () => (
     <ScrollToTop />
     <section className="section-y bg-forest text-white">
       <div className="wrap">
-        <Eyebrow light>01 / Trusted international trading</Eyebrow>
+        <Eyebrow light>02 / Trusted international trading</Eyebrow>
         <div className="mb-14 grid items-end gap-5 md:grid-cols-[1fr_auto]">
           <h2 className="reveal h-display">Quality products,<br /><em className="text-lime">global reach.</em></h2>
           <p className="max-w-xs text-white/60">Nine sectors, hundreds of product lines. Pick a sector to jump to its catalog.</p>

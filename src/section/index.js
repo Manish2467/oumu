@@ -5,6 +5,7 @@ import Product from "./Product";
 import WhyChooseUs from "./WhyChooseUs";
 import Principles from "./Princples";
 import ContactUsMainContent from "./ContactUsMainContent";
+import ProductCarousel from "./ProductCarousel";
 import CategorySection from "./Category";
 
 export {
@@ -15,5 +16,6 @@ export {
   WhyChooseUs,
   Principles,
   ContactUsMainContent,
+  ProductCarousel,
   CategorySection,
 };
