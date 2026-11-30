@@ -16,7 +16,7 @@ const ProductCarousel = ({ images }) => {
 
   return (
     <div
-      className="relative overflow-hidden rounded-[14px] bg-ink"
+      className="relative overflow-hidden rounded-sm bg-ink"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       aria-roledescription="carousel"

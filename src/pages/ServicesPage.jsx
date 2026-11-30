@@ -17,13 +17,13 @@ const ServicesPage = () => (
     />
 
     <section className="bg-forest pb-16">
-      <div className="container-x">
+      <div className="wrap">
         <CarouselSlider />
       </div>
     </section>
 
     <section className="section-y bg-cream">
-      <div className="container-x">
+      <div className="wrap">
         <Eyebrow>01 / What we do</Eyebrow>
         <div className="mb-14 grid items-end gap-5 md:grid-cols-[1fr_auto]">
           <h2 className="reveal h-display">Nine ways we<br /><em>move you forward.</em></h2>
@@ -43,7 +43,7 @@ const ServicesPage = () => (
                 </span>
               </div>
               <div>
-                <h3 className="mb-2 text-2xl font-medium tracking-[-0.02em]">{s.title}</h3>
+                <h3 className="mb-2 text-2xl font-display font-extrabold tracking-[-0.05em]">{s.title}</h3>
                 <p className="text-sm text-moss group-hover:text-white/65">{s.description}</p>
                 <span className="mt-4 inline-block text-sm font-semibold text-forest group-hover:text-lime">Enquire →</span>
               </div>

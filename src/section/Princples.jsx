@@ -10,7 +10,7 @@ const Principles = ({ number = "03" }) => {
 
   return (
     <section className="section-y bg-forest text-white">
-      <div className="container-x">
+      <div className="wrap">
         <Eyebrow light>{number} / Guiding our business philosophy</Eyebrow>
         <div className="mb-14 grid items-end gap-5 md:grid-cols-[1fr_auto]">
           <h2 className="reveal h-display">
@@ -34,7 +34,7 @@ const Principles = ({ number = "03" }) => {
                   className="group grid w-full grid-cols-[48px_1fr_auto] items-center gap-4 py-5 text-left"
                 >
                   <span className="text-xs text-white/50">0{i + 1}</span>
-                  <span className={`text-[clamp(22px,2.6vw,32px)] font-medium tracking-[-0.02em] transition duration-300 ease-out ${i === active ? "translate-x-2 text-lime" : "group-hover:translate-x-2"}`}>
+                  <span className={`font-display text-[clamp(22px,2.6vw,32px)] font-extrabold tracking-[-0.05em] transition duration-300 ease-out ${i === active ? "translate-x-2 text-lime" : "group-hover:translate-x-2"}`}>
                     {toTitle(c.title)}
                   </span>
                   <span className={`transition ${i === active ? "text-lime" : "text-white/30"}`}>→</span>
@@ -43,13 +43,13 @@ const Principles = ({ number = "03" }) => {
             ))}
           </ul>
 
-          <div key={active} className="fade-up flex min-h-[280px] flex-col justify-between rounded-[14px] bg-lime p-8 text-forest">
+          <div key={active} className="fade-up flex min-h-[280px] flex-col justify-between rounded-sm bg-lime p-8 text-forest">
             <div className="flex items-center justify-between">
               <span className="text-[11px] uppercase tracking-[0.14em] text-forest/70">Principle 0{active + 1} of 06</span>
               <span className="grid h-14 w-14 place-items-center rounded-2xl border border-forest/20">{p.icon}</span>
             </div>
             <div>
-              <h3 className="mb-3 text-4xl font-semibold tracking-[-0.03em]">{toTitle(p.title)}</h3>
+              <h3 className="mb-3 text-4xl font-display font-extrabold tracking-[-0.05em]">{toTitle(p.title)}</h3>
               <p className="max-w-lg text-lg leading-snug">{p.description}</p>
             </div>
           </div>

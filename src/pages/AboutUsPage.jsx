@@ -22,7 +22,7 @@ const AboutUs = () => (
     />
 
     <section className="section-y bg-cream">
-      <div className="container-x grid gap-12 lg:grid-cols-[1.2fr_1fr]">
+      <div className="wrap grid gap-12 lg:grid-cols-[1.2fr_1fr]">
         <div>
           <Eyebrow>01 / Company overview</Eyebrow>
           <h2 className="reveal h-display mb-8">

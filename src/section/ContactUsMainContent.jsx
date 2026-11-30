@@ -14,7 +14,7 @@ const yiwuPoints = [
 
 const ContactUsMainContent = () => (
   <section className="section-y bg-cream">
-    <div className="container-x grid gap-12 lg:grid-cols-[1.2fr_1fr]">
+    <div className="wrap grid gap-12 lg:grid-cols-[1.2fr_1fr]">
       <div>
         <Eyebrow>03 / Why Yiwu &amp; OUMU</Eyebrow>
         <h2 className="reveal h-display mb-8">
@@ -58,7 +58,7 @@ const ContactUsMainContent = () => (
           <li><a href={`mailto:${contact.email}`} className="hover:underline">{contact.email}</a></li>
         </ul>
         <div className="mt-8 border-t border-ink/10 pt-6">
-          <h3 className="mb-4 text-lg font-medium">Scan to connect</h3>
+          <h3 className="mb-4 text-lg font-display font-extrabold tracking-[-0.04em]">Scan to connect</h3>
           <div className="grid grid-cols-2 gap-4">
             {[[qr2, "WhatsApp Business"], [qr1, "WeChat Official"]].map(([src, label]) => (
               <figure key={label} className="text-center">

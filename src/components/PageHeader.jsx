@@ -1,30 +1,26 @@
 import React from "react";
-import { Eyebrow } from "./ui";
 
 /**
- * Dark page banner used on inner pages.
- * `title` is the main line, `accent` is the italic lime line underneath.
+ * Dark banner for inner pages, matching the home hero: Manrope display title
+ * with a lime Georgia-italic accent line, sitting under the transparent header.
  */
 const PageHeader = ({ eyebrow, title, accent, subtitle, image, children }) => (
   <section className="relative overflow-hidden bg-forest text-white">
     {image && (
       <>
-        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${image})` }} />
-        <div className="absolute inset-0 bg-gradient-to-b from-ink/80 via-forest/80 to-forest" />
+        <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover brightness-[.63]" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,#081810dd_0%,#08181070_72%),linear-gradient(0deg,#081810b8,transparent_60%)]" />
       </>
     )}
-    <div className="container-x relative pb-16 pt-36 md:pb-24 md:pt-44">
-      {eyebrow && <Eyebrow light>{eyebrow}</Eyebrow>}
-      <h1 className="reveal text-[clamp(48px,8vw,112px)] font-semibold leading-[0.92] tracking-[-0.05em]">
+    <div className="wrap relative pb-16 pt-40 md:pb-24 md:pt-48">
+      {eyebrow && <span className="micro mb-6 block text-lime">{eyebrow}</span>}
+      <h1 className="display reveal m-0 text-[clamp(56px,9vw,140px)]">
         {title}
         {accent && (
-          <>
-            <br />
-            <em className="text-lime">{accent}</em>
-          </>
+          <span className="block font-serif font-normal italic tracking-[-0.09em] text-lime">{accent}</span>
         )}
       </h1>
-      {subtitle && <p className="reveal mt-8 max-w-xl text-base text-white/70 md:text-lg">{subtitle}</p>}
+      {subtitle && <p className="reveal mt-8 max-w-2xl text-lg leading-relaxed text-[#f3f4ed]">{subtitle}</p>}
       {children}
     </div>
   </section>

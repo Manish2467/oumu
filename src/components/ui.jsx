@@ -16,7 +16,7 @@ export const ArrowButton = ({ to, href, variant = "lime", children, className = 
 };
 
 export const Eyebrow = ({ light = false, className = "", children }) => (
-  <p className={`eyebrow ${light ? "eyebrow-light" : ""} ${className}`}>{children}</p>
+  <p className={`kicker ${light ? "kicker-light" : ""} ${className}`}>{children}</p>
 );
 
 /** Inline SVG icon set used by the redesign (stroke icons, inherit currentColor). */

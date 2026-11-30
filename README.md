@@ -1,7 +1,7 @@
 # OUMU website
 
 Marketing site for Oumu International Trading Co., Ltd (Yiwu, China).
-React 18 + Vite + Tailwind CSS + React Router. Frontend only — no backend.
+React 18 + Vite + Tailwind CSS + React Router + lucide-react icons. Frontend only — no backend.
 
 ## Run locally
 
@@ -17,24 +17,17 @@ Deployed on Vercel (`vercel.json` rewrites all routes to `index.html` and redire
 ## Structure
 
 - `src/pages/` — the five routes: Home, About, Services, Products, Contact
-- `src/section/` — page sections (Hero, Services accordion, How it works, Planning tools, …)
-- `src/components/` — shared UI: `Navbar`, `PageHeader`, `ContactForm`, `ui.jsx` (buttons, icons), `RouteEffects`
-- `src/constants/index.jsx` — services, product categories/catalog, testimonials, principles
-- `src/constants/site.js` — contact details, nav links, and home-page copy (services, steps, highlights)
-- `tailwind.config.js` — design tokens (`forest`, `lime`, `cream`, `paper`, `ink`, `moss`; Inter Tight + Instrument Serif)
+- `src/section/home/` — home page sections, ported from the Canva design (Hero, Services, Feature, Process, Details, Gallery, Tools, Testimonials)
+- `src/section/` — shared and inner-page sections (Contact, Footer, Products catalog, Principles, …)
+- `src/styles/oumu.css` — the design's stylesheet (fonts DM Sans + Manrope, lime `#d9fb67`, olive `#3F6212`)
+- `tailwind.config.js` — the same palette as Tailwind tokens, used by the inner pages
+- `src/constants/site.js` — contact details and navigation; edit phone numbers, email and hours here
+- `src/constants/index.jsx` — services, product categories/catalog, principles
 
-To change a phone number, email or office hours, edit `src/constants/site.js` — it is used everywhere.
+## Notes
 
-## Interactive features
-
-- Fixed navbar that turns solid on scroll, full-screen mobile menu
-- Scroll-reveal animations, hero/gallery parallax, count-up stats
-- Services accordion with "Enquire" links that pre-fill the contact form (`/contact?service=…`)
-- Auto-advancing "How it works" stepper (pauses on hover)
-- Gallery lightbox, testimonial slider, product image carousel
-- Shipment size calculator (volume, weight, air chargeable weight, container recommendation)
-- Order status request — sends the order number to the team via WhatsApp or email
-- Products catalog with "Request a quote" buttons that pre-fill the product category (`/contact?product=…`)
-- Contact form with validation; on submit it opens the visitor's email app with the inquiry pre-written
-  to info@oumutradings.com (no server needed). A WhatsApp option is offered alongside.
-- Live Yiwu clock with an "Open now / Closed" indicator
+- The home page images are hot-linked from Pexels (as in the Canva design). The rest use local files in `src/assets/`.
+- The enquiry form opens the visitor's email app with the enquiry pre-written to info@oumutradings.com.
+  The Canva version stored enquiries via Canva's `dataSdk`, which only works inside Canva.
+- Links to `/contact?service=…` or `/contact?product=…` pre-fill the form.
+- "Track your order" prepares an email to OUMU with the order reference; the calculator gives package volume only.

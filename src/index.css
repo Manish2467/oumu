@@ -19,43 +19,39 @@
 }
 
 @layer components {
-  .container-x {
-    width: min(1240px, 100% - 32px);
-    margin-inline: auto;
-  }
-  @media (min-width: 720px) {
-    .container-x {
-      width: min(1240px, 100% - 64px);
-    }
-  }
-
   .section-y {
     padding-block: clamp(72px, 10vw, 140px);
   }
 
-  .eyebrow {
-    @apply mb-6 text-[11px] uppercase tracking-[0.14em] text-moss;
+  .kicker {
+    @apply mb-6 text-xs font-bold uppercase tracking-[0.16em] text-olive;
   }
-  .eyebrow-light {
-    @apply text-white/60;
+  .kicker-light {
+    @apply text-lime;
   }
 
   .h-display {
-    font-size: clamp(40px, 6vw, 76px);
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(44px, 6.5vw, 100px);
     line-height: 0.98;
-    letter-spacing: -0.04em;
-    @apply font-semibold;
+    letter-spacing: -0.075em;
+    font-weight: 800;
   }
-  .h-display em {
-    font-size: 1.04em;
+  /* Italic accent: olive on light surfaces; dark sections override with text-lime. */
+  :where(.h-display) em {
+    color: #3f6212;
   }
 
   /* Buttons */
   .btn {
-    @apply inline-flex items-center gap-3 rounded-full border border-transparent py-3 pl-[22px] pr-3.5 text-sm font-semibold transition duration-300 ease-out hover:-translate-y-0.5;
+    @apply inline-flex items-center gap-4 rounded-full border border-transparent py-2 pl-[22px] pr-2 text-xs font-bold uppercase tracking-[0.08em] transition duration-200 ease-out hover:-translate-y-0.5;
+    min-height: 46px;
+  }
+  .btn:not(:has(.btn-arrow)) {
+    @apply px-5;
   }
   .btn-arrow {
-    @apply grid h-[30px] w-[30px] place-items-center rounded-full bg-forest text-lime transition-transform duration-300 ease-out;
+    @apply grid h-[38px] w-[38px] place-items-center rounded-full bg-ink text-white transition-transform duration-300 ease-out;
   }
   .btn:hover .btn-arrow {
     transform: rotate(-45deg);
@@ -67,21 +63,21 @@
     @apply bg-forest text-white;
   }
   .btn-dark .btn-arrow {
-    @apply bg-lime text-forest;
+    @apply bg-lime text-ink;
   }
   .btn-ghost {
     @apply border-white/40 px-4 py-2 text-xs text-white hover:border-lime hover:bg-lime hover:text-forest;
   }
   .btn-outline {
-    @apply border-ink/15 px-5 text-ink hover:border-forest hover:bg-forest hover:text-white;
+    @apply border-ink px-5 text-ink hover:bg-ink hover:text-white;
   }
 
   /* Form fields */
   .field-label {
-    @apply mb-1.5 block text-[11px] uppercase tracking-[0.08em] text-moss;
+    @apply mb-2 block text-xs font-extrabold uppercase tracking-[0.1em] text-ink;
   }
   .field-input {
-    @apply w-full rounded-[10px] border border-ink/15 bg-white px-3.5 py-3 text-ink transition placeholder:text-ink/40 focus:border-forest focus:outline-none focus:ring-[3px] focus:ring-lime/60;
+    @apply w-full rounded-none border border-[#adb5ae] bg-paper px-[15px] py-3.5 text-[15px] text-ink transition placeholder:text-ink/40 focus:border-ink focus:outline-none;
   }
   .field-input.is-invalid {
     @apply border-red-700;
@@ -92,7 +88,7 @@
   }
 
   .panel {
-    @apply rounded-[14px] border border-ink/10 bg-paper;
+    @apply rounded-sm bg-paper;
   }
 }
 
@@ -164,7 +160,7 @@
 }
 
 input[type="range"] {
-  accent-color: #1b2419;
+  accent-color: #1b211f;
 }
 
 /* Splide (services carousel) theming */
@@ -175,7 +171,7 @@ input[type="range"] {
   height: 3rem;
 }
 .oumu-splide .splide__arrow svg {
-  fill: #1b2419;
+  fill: #1b211f;
 }
 
 @media (prefers-reduced-motion: reduce) {

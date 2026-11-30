@@ -1,26 +1,16 @@
 import React from "react";
-import {
-  Hero,
-  Services,
-  GlobalReach,
-  HowItWorks,
-  Details,
-  Resources,
-  PlanningTools,
-  Testimonials,
-  Contact,
-  Footer,
-} from "../section";
+import { Contact, Footer } from "../section";
+import { Details, Feature, Gallery, Hero, Process, Services, Testimonials, Tools } from "../section/home";
 
 const HomePage = () => (
   <main>
     <Hero />
     <Services />
-    <GlobalReach />
-    <HowItWorks />
+    <Feature />
+    <Process />
     <Details />
-    <Resources />
-    <PlanningTools />
+    <Gallery />
+    <Tools />
     <Testimonials />
     <Contact />
     <Footer />

@@ -9,7 +9,7 @@ const CarouselSlider = () => {
   const [progress, setProgress] = useState(100 / SLIDES.length);
 
   return (
-    <div className="oumu-splide relative overflow-hidden rounded-[14px] bg-forest-2">
+    <div className="oumu-splide relative overflow-hidden rounded-sm bg-forest-2">
       <Splide
         aria-label="OUMU in pictures"
         options={{ type: "fade", rewind: true, arrows: true, pagination: false, autoplay: true, interval: 5000, height: "auto" }}

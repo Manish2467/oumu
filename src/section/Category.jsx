@@ -10,13 +10,13 @@ const CategorySection = () => (
       const items = categoriesProducts[category.id] || [];
       return (
         <section key={category.id} id={slug(category.title)} className="scroll-mt-24 border-t border-ink/10 py-14 md:py-20">
-          <div className="container-x grid gap-8 lg:grid-cols-[360px_1fr]">
+          <div className="wrap grid gap-8 lg:grid-cols-[360px_1fr]">
             <div className="lg:sticky lg:top-28 lg:self-start">
-              <div className="mb-5 aspect-[16/10] overflow-hidden rounded-[14px] bg-[#a9aea5]">
+              <div className="mb-5 aspect-[16/10] overflow-hidden rounded-sm bg-[#a9aea5]">
                 <img src={categoryBackgrounds[category.id]} alt="" loading="lazy" className="h-full w-full object-cover" />
               </div>
-              <p className="eyebrow mb-2">Sector {String(i + 1).padStart(2, "0")} · {items.length} product lines</p>
-              <h2 className="mb-5 text-3xl font-semibold tracking-[-0.03em]">{category.title}</h2>
+              <p className="kicker mb-2">Sector {String(i + 1).padStart(2, "0")} · {items.length} product lines</p>
+              <h2 className="mb-5 text-3xl font-display font-extrabold tracking-[-0.05em]">{category.title}</h2>
               <Link to={`/contact?product=${encodeURIComponent(category.title)}`} className="btn btn-dark px-5" aria-label={`Request a quote for ${category.title}`}>
                 Request a quote
                 <span className="btn-arrow" aria-hidden="true">→</span>

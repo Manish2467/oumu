@@ -4,7 +4,7 @@ import { Eyebrow } from "../components/ui";
 
 const WhyChooseUs = ({ number = "02" }) => (
   <section className="section-y bg-cream">
-    <div className="container-x">
+    <div className="wrap">
       <Eyebrow>{number} / Why Yiwu, why OUMU</Eyebrow>
       <h2 className="reveal h-display mb-14 max-w-3xl">
         Why businesses <em>choose us.</em>
@@ -14,7 +14,7 @@ const WhyChooseUs = ({ number = "02" }) => (
           <div key={item.title} className="panel reveal group flex min-h-[240px] flex-col justify-between p-6 transition duration-500 ease-out hover:-translate-y-1.5 hover:bg-forest hover:text-white">
             <span className="text-[11px] uppercase tracking-[0.14em] text-moss group-hover:text-lime">0{i + 1}</span>
             <div>
-              <h3 className="mb-2 text-xl font-medium tracking-[-0.02em]">{item.title}</h3>
+              <h3 className="mb-2 text-xl font-display font-extrabold tracking-[-0.05em]">{item.title}</h3>
               <p className="text-sm text-moss group-hover:text-white/65">{item.description}</p>
             </div>
           </div>

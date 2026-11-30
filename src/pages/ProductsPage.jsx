@@ -16,7 +16,7 @@ const ProductsPage = () => (
     />
 
     <section className="section-y bg-cream">
-      <div className="container-x grid gap-12 lg:grid-cols-2 lg:items-center">
+      <div className="wrap grid gap-12 lg:grid-cols-2 lg:items-center">
         <ProductCarousel images={productsImages} />
         <div>
           <Eyebrow>01 / Why our products</Eyebrow>
@@ -25,7 +25,7 @@ const ProductsPage = () => (
             {productDetails.map((d) => (
               <div key={d.title} className="panel reveal p-5">
                 <d.icon className="mb-4 h-7 w-7 text-forest" />
-                <h3 className="mb-1 text-lg font-medium tracking-[-0.01em]">{d.title}</h3>
+                <h3 className="mb-1 text-lg font-display font-extrabold tracking-[-0.05em]">{d.title}</h3>
                 <p className="text-sm text-moss">{d.description}</p>
               </div>
             ))}
