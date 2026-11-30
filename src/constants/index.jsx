@@ -61,9 +61,7 @@ import {
   tempo1,
   tempo3,
   tempo5,
-  bots,
   solarPanel2,
-  windturbine1,
 } from "../assets";
 
 import {
@@ -301,19 +299,18 @@ export const categoriesProducts = {
   ],
 };
 
-// Products page carousel: real product photos only (no port / logistics shots).
+// Products page carousel: real product photos, chosen for the Nepal market
+// (electric tempos, EV charging, solar). No port/logistics shots.
 // fit "cover" fills the frame (photos); "contain" keeps cut-out product shots whole on their own background.
 export const productShowcase = [
-  { src: ev_charger_8, name: "DC fast EV chargers", category: "Electrical & Electronics", fit: "cover" },
-  { src: ev_charger_9, name: "EV charging stations", category: "Electrical & Electronics", fit: "cover" },
-  { src: ev_charger_7, name: "EV charging cabinet", category: "Electrical & Electronics", fit: "contain", bg: "#ffffff" },
-  { src: ev_charger_5, name: "Dual-connector EV charger", category: "Electrical & Electronics", fit: "contain", bg: "#000000" },
-  { src: tempo1, name: "Passenger three-wheeler", category: "Vehicles", fit: "contain", bg: "#ffffff" },
-  { src: tempo3, name: "Electric three-wheeler", category: "Vehicles", fit: "contain", bg: "#ffffff" },
-  { src: tempo5, name: "Covered three-wheeler", category: "Vehicles", fit: "contain", bg: "#ffffff" },
-  { src: bots, name: "Service robots", category: "Electrical & Electronics", fit: "contain", bg: "#eef1f6" },
-  { src: solarPanel2, name: "Solar panels", category: "Electrical & Electronics", fit: "cover" },
-  { src: windturbine1, name: "Wind turbines", category: "Energy & Mineral Equipment", fit: "cover" },
+  { src: ev_charger_8, name: "DC fast EV chargers", category: "EV Charging", fit: "cover" },
+  { src: tempo3, name: "Electric tempo", category: "Electric Vehicles", fit: "contain", bg: "#ffffff" },
+  { src: ev_charger_9, name: "EV charging stations", category: "EV Charging", fit: "cover" },
+  { src: tempo1, name: "Passenger tempo", category: "Vehicles", fit: "contain", bg: "#ffffff" },
+  { src: solarPanel2, name: "Solar panels", category: "Solar Energy", fit: "cover" },
+  { src: ev_charger_7, name: "EV charging cabinet", category: "EV Charging", fit: "contain", bg: "#ffffff" },
+  { src: tempo5, name: "Covered passenger tempo", category: "Vehicles", fit: "contain", bg: "#ffffff" },
+  { src: ev_charger_5, name: "Dual-connector EV charger", category: "EV Charging", fit: "contain", bg: "#000000" },
 ];
 
 export const productDetails = [
