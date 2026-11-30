@@ -264,8 +264,9 @@ a:hover .round-arrow,.round-arrow:hover{transform:rotate(45deg);background:white
 .service-number,.service-row>svg{color:#3F6212}
 @media(max-width:800px){.hero{min-height:100svh}}
 @media(max-width:540px){.hero{min-height:100svh}.hero-intro{font-size:18px}.hero-main{padding:90px 0 35px}.hero h1{font-size:clamp(58px,14vw,85px)}.hero-subheading{font-size:25px}.freight-mode{font-size:11px}}
-/* Keep the full-bleed port hero beyond the opening viewport, including browser chrome. */
-.hero{min-height:calc(100vh + 180px);padding-bottom:80px}
+/* The port hero fills exactly the first screen; the next section starts right below it.
+   (100vh fallback, then 100svh so mobile browser toolbars don't push it taller.) */
+.hero{min-height:100vh;min-height:100svh;padding-bottom:0}
 /* Quiet photographic texture across the page; original surface colours remain underneath. */
 .services,.feature,.process,.principles,.gallery,.tools,.testimonials,.contact,.footer{position:relative;isolation:isolate}
 .services::before,.feature::before,.process::before,.principles::before,.gallery::before,.tools::before,.testimonials::before,.contact::before,.footer::before{content:"";position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center;opacity:.07;pointer-events:none}
@@ -294,3 +295,17 @@ a:hover .round-arrow,.round-arrow:hover{transform:rotate(45deg);background:white
 /* Phone numbers with country flags */
 .contact-details a.phone-link{display:flex;align-items:center;gap:10px}
 .contact-details a.phone-link span{display:inline;margin:0;font-size:inherit}
+/* Short screens: scale the hero text to the screen height so the hero stays one screen tall. */
+@media (max-height:860px){
+  .hero-main{padding-top:max(84px,12vh);padding-bottom:2vh}
+  .hero h1{font-size:min(13vh,11vw,190px);margin-bottom:2.5vh}
+  .hero-subheading{font-size:min(3.6vh,42px);margin-bottom:1.2vh}
+  .hero-intro{font-size:min(2.3vh,20px);margin-bottom:2.5vh}
+  .hero-bottom{padding-top:1.5vh;padding-bottom:2vh}
+}
+@media (max-height:860px) and (max-width:540px){
+  .hero h1{font-size:min(10vh,15vw)}
+  .hero-subheading{font-size:min(3.2vh,25px)}
+  .hero-intro{font-size:min(2.3vh,18px)}
+  .hero-actions{gap:2vh}
+}
