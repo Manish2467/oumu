@@ -22,6 +22,7 @@ export const navLinks = [
   { to: "/about", label: "About" },
   { to: "/services", label: "Services" },
   { to: "/products", label: "Products" },
+  { to: "/business-travel", label: "Business Travel" },
   { to: "/contact", label: "Contact" },
 ];
 

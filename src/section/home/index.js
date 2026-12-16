@@ -6,3 +6,4 @@ export { default as Details } from "./Details";
 export { default as Gallery } from "./Gallery";
 export { default as Tools } from "./Tools";
 export { default as Testimonials } from "./Testimonials";
+export { default as Travel } from "./Travel";
