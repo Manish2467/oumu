@@ -11,7 +11,7 @@ const Details = () => (
     <div className="wrap">
       <div className="principles-head">
         <span className="eyebrow section-index">
-          04 / How we work <span>↘</span>
+          04 / Why OUMU <span>↘</span>
         </span>
         <h2 className="display section-heading">The details that make a difference.</h2>
       </div>

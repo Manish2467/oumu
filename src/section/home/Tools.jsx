@@ -87,12 +87,12 @@ const Calculator = () => {
   );
 };
 
-const Tools = () => (
+const Tools = ({ number = "06" }) => (
   <section id="tracking" className="tools">
     <div className="wrap">
       <div className="tools-heading">
         <div>
-          <span className="micro">06 / Functional planning tools</span>
+          <span className="micro">{number} / Functional planning tools</span>
           <h2 className="display section-heading">Plan the next move.</h2>
         </div>
         <p>Work out package volume or ask OUMU for an order update.</p>

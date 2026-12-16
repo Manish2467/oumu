@@ -1,6 +1,7 @@
 import React from "react";
 import { contact as contactImg } from "../assets";
-import { ContactUsMainContent, Footer } from "../section";
+import { Contact, ContactUsMainContent, Footer } from "../section";
+import { Tools } from "../section/home";
 import PageHeader from "../components/PageHeader";
 
 const ContactUsPage = () => (
@@ -13,6 +14,8 @@ const ContactUsPage = () => (
       subtitle="Our customers are very important to us. We listen patiently and understand your needs to provide highly personal, tailor-made service that matches exactly what you require."
     />
     <ContactUsMainContent />
+    <Contact number="02" />
+    <Tools number="03" />
     <Footer />
   </main>
 );

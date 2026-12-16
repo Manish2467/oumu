@@ -9,7 +9,7 @@ const quotes = [
 const Testimonials = () => (
   <section id="testimonials" className="testimonials">
     <div className="wrap">
-      <span className="micro">07 / What our clients say</span>
+      <span className="micro">06 / What our clients say</span>
       <h2 className="display section-heading">A connection worth talking about.</h2>
       <div className="quotes">
         {quotes.map((q) => (

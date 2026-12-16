@@ -44,7 +44,7 @@ const ContactUsMainContent = () => (
           We focus on process excellence rather than pushing orders, believing that perfect solutions naturally lead to
           successful transactions.
         </p>
-        <ArrowButton to="/#contact" variant="dark" className="mt-8">Send us an enquiry</ArrowButton>
+        <ArrowButton to="#contact" variant="dark" className="mt-8">Send us an enquiry</ArrowButton>
       </div>
 
       <aside className="panel reveal self-start p-6 sm:p-8">

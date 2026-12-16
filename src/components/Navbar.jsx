@@ -2,11 +2,13 @@ import React, { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { navLinks } from "../constants/site";
+import { useEnquiryLink } from "../utils/enquiry";
 
 /** Hero-overlaid header (absolute, transparent) from the OUMU design. */
 const Navbar = () => {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
+  const enquiry = useEnquiryLink();
 
   useEffect(() => setOpen(false), [pathname]);
 
@@ -23,7 +25,7 @@ const Navbar = () => {
             </NavLink>
           ))}
         </nav>
-        <Link className="header-cta" to="/#contact">
+        <Link className="header-cta" to={enquiry()}>
           Start a conversation ↗
         </Link>
         <button

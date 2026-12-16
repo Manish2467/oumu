@@ -125,7 +125,7 @@ a:hover .round-arrow,.round-arrow:hover{transform:rotate(45deg);background:white
 .tool-panel h3{font:800 clamp(27px,2.7vw,42px)/1.12 "Manrope",sans-serif;letter-spacing:-.055em;margin:36px 0 12px}
 .tool-panel p{font-size:14px;line-height:1.7;color:var(--muted)}
 .tool-panel label,.field label{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin:0 0 8px}
-.tool-panel input,.field input,.field textarea{width:100%;border:1px solid #adb5ae;border-radius:0;background:var(--white);color:var(--ink);padding:14px 15px;font-size:15px}
+.tool-panel input,.field input,.field select,.field textarea{width:100%;border:1px solid #adb5ae;border-radius:0;background:var(--white);color:var(--ink);padding:14px 15px;font-size:15px}
 .tool-form{display:flex;gap:8px;margin-top:25px}
 .tool-form input{min-width:0}
 .tool-button{border:0;background:var(--ink);color:white;padding:14px 18px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
@@ -315,3 +315,118 @@ a:hover .round-arrow,.round-arrow:hover{transform:rotate(45deg);background:white
 .service-row h3{font-size:clamp(24px,2.6vw,42px)}
 .service-row{padding-top:28px;padding-bottom:28px}
 @media(max-width:540px){.services-head .section-heading{font-size:clamp(40px,11vw,64px)}.service-row h3{font-size:24px}.service-row{padding-top:22px;padding-bottom:22px}}
+
+/* ---------- Route tickets (Business Travel page) ---------- */
+.ticket{--ticket-bg:#faf9f5;--ticket-hole:#18221d;position:relative;display:grid;grid-template-columns:1fr 180px;color:#1b211f;filter:drop-shadow(0 18px 30px #0005);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.ticket:hover{transform:translateY(-6px) rotate(-.4deg)}
+.ticket-main,.ticket-stub{background:var(--ticket-bg)}
+.ticket-main{border-radius:18px 0 0 18px;padding:26px 30px 24px;display:flex;flex-direction:column;gap:22px}
+.ticket-stub{position:relative;border-radius:0 18px 18px 0;padding:26px 22px;border-left:2px dashed #c8ccc5;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+/* punched notches where the stub tears off */
+.ticket-stub::before,.ticket-stub::after{content:"";position:absolute;left:-15px;width:28px;height:28px;border-radius:50%;background:var(--ticket-hole)}
+.ticket-stub::before{top:-14px}.ticket-stub::after{bottom:-14px}
+.ticket-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid #e5e8e1}
+.ticket-brand{font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-.04em;font-size:15px}
+.ticket-brand b{color:#3f6212}
+.ticket-brand,.ticket-head .ticket-label{white-space:nowrap}
+.ticket-label{display:block;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#606965}
+.ticket-route{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px}
+.ticket-code{display:block;font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(40px,5vw,58px);line-height:1;letter-spacing:-.06em;margin:4px 0 2px}
+.ticket-city{font-size:13px;color:#606965}
+.ticket-path{position:relative;height:2px;background:repeating-linear-gradient(90deg,#1b211f 0 6px,transparent 6px 12px)}
+.ticket-path svg{position:absolute;left:50%;top:50%;width:30px;height:30px;padding:6px;transform:translate(-50%,-50%) rotate(45deg);background:#d9fb67;color:#18221d;border-radius:50%;transition:left .6s cubic-bezier(.2,.7,.2,1)}
+.ticket:hover .ticket-path svg{left:80%}
+.ticket-fields{display:grid;grid-template-columns:1.3fr 1.3fr .6fr;gap:14px;margin:0}
+.ticket-fields dd{margin:4px 0 0;font-size:14px;font-weight:600}
+.ticket-stub-no{font-family:Manrope,sans-serif;font-weight:800;font-size:46px;line-height:1;letter-spacing:-.06em}
+.ticket-stub-codes{font-size:12px;font-weight:700;letter-spacing:.1em;color:#606965}
+.ticket-barcode{display:block;width:100%;height:44px;margin:auto 0 6px;background:repeating-linear-gradient(90deg,#1b211f 0 2px,transparent 2px 4px,#1b211f 4px 5px,transparent 5px 8px,#1b211f 8px 11px,transparent 11px 13px)}
+.ticket-cta{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#18221d;background:#d9fb67;border-radius:30px;padding:8px 14px;transition:background .2s}
+.ticket:hover .ticket-cta{background:#1b211f;color:#d9fb67}
+@media(max-width:640px){
+  .ticket{grid-template-columns:1fr}
+  .ticket-main{border-radius:18px 18px 0 0;padding:22px 20px}
+  .ticket-stub{border-radius:0 0 18px 18px;border-left:0;border-top:2px dashed #c8ccc5;display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:14px;padding:18px 20px}
+  .ticket-stub::before,.ticket-stub::after{top:-15px;left:auto}
+  .ticket-stub::before{left:-14px}.ticket-stub::after{right:-14px;bottom:auto}
+  .ticket-stub .ticket-label,.ticket-barcode{display:none}
+  .ticket-stub-no{font-size:34px}
+  .ticket-head{flex-direction:column;align-items:flex-start;gap:4px}
+  .ticket-fields{grid-template-columns:1fr 1fr}
+  .ticket-fields>div:first-child{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){.ticket,.ticket-path svg{transition:none}}
+
+/* ---------- Enquiry type switch (contact form) ---------- */
+.field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#1b211f 50%),linear-gradient(135deg,#1b211f 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:40px}
+.enquiry-switch{display:inline-flex;gap:4px;padding:4px;margin:0 0 28px;border:1px solid #adb5ae;border-radius:40px}
+.enquiry-switch button{border:0;background:none;border-radius:30px;padding:10px 18px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#606965;cursor:pointer;transition:background .2s,color .2s}
+.enquiry-switch button:hover{color:#1b211f}
+.enquiry-switch button.active{background:#18221d;color:#d9fb67}
+@media(max-width:520px){.enquiry-switch{display:flex}.enquiry-switch button{flex:1;padding:10px 8px;font-size:11px}}
+
+/* ---------- Homepage hero: secondary travel link + service chips row ---------- */
+.hero-secondary{display:inline-flex;align-items:center;min-height:59px;padding:0 24px;border:1px solid #ffffff73;border-radius:50px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;transition:background .2s,color .2s,border-color .2s}
+.hero-secondary:hover{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.hero-offers{margin-top:28px}
+@media(max-width:540px){.hero-actions{gap:14px}.hero-secondary{min-height:50px}.hero-offers{margin-top:22px}}
+
+/* ---------- Ticket grid: 2 columns on wide screens, an odd last ticket sits centred ---------- */
+.ticket-grid{display:grid;gap:32px}
+@media(min-width:1280px){
+  .ticket-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ticket-grid>.ticket:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 16px)}
+}
+
+/* ---------- How it works: sourcing / travel tabs ---------- */
+.process-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;margin:22px 0 55px}
+.process-head .section-heading{margin:0}
+.process-tabs{display:inline-flex;gap:4px;padding:4px;border:1px solid #55635a;border-radius:40px}
+.process-tabs button{border:0;background:none;border-radius:30px;padding:12px 20px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#d4ddd6;transition:background .2s,color .2s}
+.process-tabs button:hover{color:white}
+.process-tabs button.active{background:var(--lime);color:var(--ink)}
+@media(max-width:520px){.process-tabs{display:flex;width:100%}.process-tabs button{flex:1;padding:11px 8px;font-size:11px}}
+
+/* ---------- Gallery: order journey, one photo per step ---------- */
+.journey{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 20px;counter-reset:step}
+.journey-step figure{position:relative;margin:0 0 18px;aspect-ratio:4/3;overflow:hidden;background:#d9dbd5}
+.journey-step img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.journey-step:hover img{transform:scale(1.05)}
+.journey-no{position:absolute;left:14px;top:14px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--lime);color:var(--ink);font:800 14px/1 "Manrope",sans-serif;letter-spacing:-.02em}
+/* dashed line linking each step to the next */
+.journey-step{position:relative}
+.journey-step h3{display:flex;align-items:center;gap:14px;font:800 clamp(24px,2.2vw,32px)/1.1 "Manrope",sans-serif;letter-spacing:-.05em;margin:0 0 6px}
+.journey-step h3::after{content:"";flex:1;height:0;border-top:2px dashed #c8ccc5}
+.journey-step:last-child h3::after{display:none}
+.journey-step p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
+@media(max-width:900px){.journey{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 16px}}
+@media(max-width:540px){.journey{grid-template-columns:1fr}.journey-step h3::after{display:none}}
+
+/* ---------- How it works: photo journey on the dark section ---------- */
+.process-intro{margin:14px 0 0;color:#d4ddd6;font-size:17px;line-height:1.6;max-width:520px}
+.journey-dark .journey-step p{color:#c3cdc6}
+.journey-dark .journey-step h3::after{border-top-color:#55635a}
+.journey-dark .journey-step figure{background:#25302a}
+/* fade the photos in when the tab changes */
+.journey-dark .journey-step{animation:journey-in .5s cubic-bezier(.2,.7,.2,1) both}
+.journey-dark .journey-step:nth-child(2){animation-delay:.05s}.journey-dark .journey-step:nth-child(3){animation-delay:.1s}
+.journey-dark .journey-step:nth-child(4){animation-delay:.15s}.journey-dark .journey-step:nth-child(5){animation-delay:.2s}
+.journey-dark .journey-step:nth-child(6){animation-delay:.25s}
+@keyframes journey-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.journey-dark .journey-step{animation:none}}
+
+/* ---------- Enquiry form highlight when reached from an "Enquire" link ---------- */
+.form-spotlight{animation:form-spotlight 1.8s ease-out .35s}
+@keyframes form-spotlight{0%{box-shadow:0 0 0 0 #d9fb67}25%{box-shadow:0 0 0 8px #d9fb67}100%{box-shadow:0 0 0 0 #d9fb6700}}
+@media(prefers-reduced-motion:reduce){.form-spotlight{animation:none}}
+
+/* ---------- Compact enquiry form on wide screens (3 fields per row) so it fits on one screen ---------- */
+@media(min-width:1200px){
+  .form-shell{padding:38px 42px}
+  .form-shell h3{font-size:34px;margin:16px 0 8px}
+  .form-shell>p{margin-bottom:20px}
+  .form-shell .enquiry-switch{margin-bottom:22px}
+  .form-shell .fields{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .form-shell .field input,.form-shell .field select{padding:12px 13px}
+  .form-shell .field textarea{min-height:96px}
+}

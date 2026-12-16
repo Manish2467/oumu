@@ -11,7 +11,7 @@ const Footer = () => (
           <Link to="/" className="wordmark" aria-label="OUMU home">
             OU<b>MU</b>
           </Link>
-          <p>OUMU connects businesses with Chinese manufacturers and facilitates import-export trade across global markets.</p>
+          <p>OUMU connects businesses with Chinese manufacturers, handles import-export trade, and organizes business travel from Nepal to China.</p>
         </div>
         <div>
           <h3>Navigate</h3>

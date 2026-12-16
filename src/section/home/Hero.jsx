@@ -1,13 +1,15 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Plane, Ship, TrainFront, Truck } from "lucide-react";
+import { ArrowUpRight, Plane, Search, ShieldCheck, Ship } from "lucide-react";
 import { heroImage } from "./images";
+import { TRAVEL_PATH } from "../../constants/travel";
 
-const modes = [
-  [Ship, "Sea Freight"],
-  [Plane, "Air Freight"],
-  [TrainFront, "Rail Freight"],
-  [Truck, "Door-to-Door Delivery"],
+// What OUMU does, shown as icon chips under the hero buttons.
+const offers = [
+  [Search, "Product sourcing"],
+  [ShieldCheck, "Quality inspection"],
+  [Ship, "Sea, air & rail freight"],
+  [Plane, "Business travel to China"],
 ];
 
 const Hero = () => (
@@ -24,10 +26,10 @@ const Hero = () => (
       <h1 id="hero-title" className="display">
         Trade without <span>the distance.</span>
       </h1>
-      <h2 className="hero-subheading">China sourcing &amp; shipping — from factory to your door.</h2>
+      <h2 className="hero-subheading">China sourcing, shipping &amp; business travel — all with one partner.</h2>
       <p className="hero-intro">
-        We connect you with Chinese manufacturers and coordinate trade from sourcing to delivery, making your next move
-        simpler.
+        We connect you with Chinese manufacturers, coordinate trade from sourcing to delivery, and organize business
+        trips from Nepal to China, from flights and hotels to factory visits.
       </p>
       <div className="hero-actions">
         <Link to="/#contact" className="pill-link">
@@ -36,8 +38,13 @@ const Hero = () => (
             <ArrowUpRight />
           </span>
         </Link>
-        <div className="freight-modes" aria-label="Shipping options">
-          {modes.map(([Icon, label]) => (
+        <Link to={TRAVEL_PATH} className="hero-secondary">
+          Plan a China trip ↗
+        </Link>
+      </div>
+      <div className="hero-actions hero-offers">
+        <div className="freight-modes" aria-label="What we do">
+          {offers.map(([Icon, label]) => (
             <span key={label} className="freight-mode">
               <Icon aria-hidden="true" />
               {label}

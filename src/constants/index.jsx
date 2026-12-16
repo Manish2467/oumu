@@ -19,6 +19,7 @@ import {
   FaShippingFast,
   FaFileInvoice,
   FaClipboardCheck,
+  FaPlane,
 } from "react-icons/fa";
 import { MdOutlineLocalShipping, MdOutlineTranslate } from "react-icons/md";
 import { RiShoppingBagLine } from "react-icons/ri";
@@ -542,6 +543,14 @@ export const services = [
     description:
       "Quick and reliable issuance of invitation letters to facilitate your business travel needs.",
     icon: <BsFillEnvelopeOpenFill size={30} />,
+  },
+  {
+    id: 10,
+    title: "Business Travel to China",
+    description:
+      "Flights, hotels, transport, interpreters and factory or market visits, organized for your trip from Kathmandu to China and back.",
+    icon: <FaPlane size={30} />,
+    to: "/business-travel",
   },
 ];
 

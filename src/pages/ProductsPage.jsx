@@ -1,7 +1,7 @@
 import React from "react";
 import { productDetails, productShowcase } from "../constants";
 import { product } from "../assets";
-import { Footer, Product, ProductCarousel } from "../section";
+import { Contact, Footer, Product, ProductCarousel } from "../section";
 import PageHeader from "../components/PageHeader";
 import { Eyebrow } from "../components/ui";
 
@@ -35,6 +35,7 @@ const ProductsPage = () => (
     </section>
 
     <Product />
+    <Contact number="03" />
     <Footer />
   </main>
 );

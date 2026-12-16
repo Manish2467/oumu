@@ -14,7 +14,7 @@ export const contact = {
   address:
     "Room 301, Unit 5, Building 42, Yinhai Third District, Futian Street, Yiwu City, Zhejiang Province, China",
   addressCn: "中国浙江省金华市义乌市银海三区42栋5单元301",
-  hours: "Mon - Fri: 9:00am - 5:00pm",
+  hours: "Mon - Fri: 9:00am - 5:00pm (China time)",
 };
 
 export const navLinks = [
